@@ -792,11 +792,13 @@ export class Menu extends Component {
    *  Explorer's folders) is drawn as one, in the app's look; any other is the app's own menu. */
   private get drawn() { return drawnMenu(this.constructor) }
   /** The items as the app's menu rows: sections in order with a line between, submenus as its submenus. */
-  rows(): AppMenuItem[] {
+  rows(): AppMenuItem[] { return this.sectioned().map(([row]) => row) }
+  /** The rows, each with its item's section (its first part: "action" of "action.foo"). */
+  sectioned(): [AppMenuItem, string][] {
     const order = (s: string) => { const i = SECTIONS.indexOf(s.split(".")[0]); return i < 0 ? SECTIONS.length - 1.5 : i }
     const groups: MenuItem[][] = [[]]
     for (const i of this.items) { if (i instanceof MenuSeparator) groups.push([]); else groups[groups.length - 1].push(i) }
-    const out: AppMenuItem[] = []
+    const out: [AppMenuItem, string][] = []
     for (const g of groups) {
       const sorted = g.map((it, n) => [it, n] as const).sort((a, b) => order(a[0].section) - order(b[0].section) || a[1] - b[1]).map(([it]) => it)
       let last: string | null = null
@@ -806,8 +808,8 @@ export class Menu extends Component {
         const label = it.titleEl.textContent ?? ""
         const icon = it.icon ? namedIcon(nameOf(it.icon)) ?? undefined : undefined
         const run = () => { this.hide(); it.callback?.(new MouseEvent("click")) }
-        out.push({ label, icon, run, sep, disabled: it.disabled || undefined, danger: it.warning || undefined, checked: it.checked ?? undefined,
-          caption: it.label || undefined, items: it.submenu ? it.submenu.rows() : undefined })
+        out.push([{ label, icon, run, sep, disabled: it.disabled || undefined, danger: it.warning || undefined, checked: it.checked ?? undefined,
+          caption: it.label || undefined, items: it.submenu ? it.submenu.rows() : undefined }, it.section.split(".")[0]])
       }
     }
     return out

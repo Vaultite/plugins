@@ -15,7 +15,7 @@ import type { FileExplorerView } from "./runtime/explorer.ts"
 import { obsidianTokens } from "./runtime/tags.ts"
 import { readingBlocks, renderMarkdown, watchAppMarkdown } from "./runtime/render.ts"
 import { routeWindowOpen, runUri } from "./runtime/uri.ts"
-import { Menu, MenuItem, setIcon, prefetchIcons } from "./runtime/ui.ts"
+import { Menu, setIcon, prefetchIcons } from "./runtime/ui.ts"
 import { Component, fromB64, type Events } from "./runtime/core.ts"
 import { moveInto } from "./runtime/dom.ts"
 import { loadHeavy } from "./runtime/heavy.ts"
@@ -520,6 +520,19 @@ function fileFormat(path: string): FileFormat | null {
   return f
 }
 
+/** Obsidian's file-menu for a file or folder, as the app's file menu items. */
+function fileMenu(path: string): FileMenuItem[] {
+  const app = appOf(), f = app.vault.getAbstractFileByPath(path)
+  if (!f) return []
+  const m = new Menu(app)
+  app.workspace.trigger("file-menu", m, f, "file-explorer-context-menu", null)
+  return menuItems(m)
+}
+
+/** A menu's items in the app's file menus: each Obsidian section a group of its own, its danger ones with Delete. */
+const menuItems = (m: Menu): FileMenuItem[] =>
+  m.sectioned().map(([{ sep: _, danger, ...it }, section]) => ({ ...it, section: danger ? "away" : `obsidian.${section || "other"}` }))
+
 export default definePlugin({
   fileFormat,
   background: ({ store }) => <Runtime seen={(store as { obsidianCompat?: string }).obsidianCompat} />,
@@ -538,11 +551,13 @@ export default definePlugin({
     app.workspace.trigger("editor-menu", m, editor, app.workspace.markdownLeaf()?.view ?? { editor, file: app.workspace.getActiveFile() })
     return m.rows()
   },
-  fileMenu: (path) => {
-    const app = appOf(), f = app.vault.getAbstractFileByPath(path)
-    if (!f) return []
-    const m = new Menu()
-    app.workspace.trigger("file-menu", m, f, "file-explorer-context-menu", null)
-    return m.items.flatMap((i): FileMenuItem[] => (!(i instanceof MenuItem) ? [] : [{ label: i.titleEl.textContent ?? "", section: "more", run: () => i.callback?.(new MouseEvent("click")) }]))
+  fileMenu: (path) => fileMenu(path),
+  folderMenu: (path) => fileMenu(path),
+  filesMenu: (paths) => {
+    const app = appOf(), files = paths.map((p) => app.vault.getAbstractFileByPath(p)).filter((f) => !!f)
+    if (files.length < 2) return []
+    const m = new Menu(app)
+    app.workspace.trigger("files-menu", m, files, "file-explorer-context-menu", null)
+    return menuItems(m)
   },
 })
