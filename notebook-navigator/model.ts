@@ -29,12 +29,23 @@ function tree(paths: string[], notes: Note[], keysOf: (n: Note) => string[], dee
     return n
   }
   for (const p of paths) add(p)
-  for (const n of notes) {
-    const seen = new Set<Node>()
-    for (const k of keysOf(n)) {
+  // A key's nodes (it and, `deep`, those above it), found once per key: a big vault has many notes, few folders and tags.
+  const chains = new Map<string, Node[]>()
+  const chain = (k: string) => {
+    let c = chains.get(k)
+    if (!c) {
       const parts = k.split("/")
-      for (let i = deep ? 1 : parts.length; i <= parts.length; i++) seen.add(add(parts.slice(0, i).join("/")))
+      c = []
+      for (let i = deep ? 1 : parts.length; i <= parts.length; i++) c.push(add(parts.slice(0, i).join("/")))
+      chains.set(k, c)
     }
+    return c
+  }
+  for (const n of notes) {
+    const keys = keysOf(n)
+    if (keys.length === 1) { for (const node of chain(keys[0])) node.count++; continue }
+    const seen = new Set<Node>()
+    for (const k of keys) for (const node of chain(k)) seen.add(node)
     for (const node of seen) node.count++
   }
   const order = (ns: Node[]) => { ns.sort((a, b) => collator.compare(a.name, b.name)); ns.forEach((n) => order(n.kids)) }
@@ -56,8 +67,10 @@ export function notesIn(notes: Note[], place: Place, deep: boolean, recent: stri
 export const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/i, "")
 export const timeOf = (n: Note, sort: Sort) => (sort === "created" ? n.ctime || n.mtime : n.mtime)
 export function sortNotes(list: Note[], sort: Sort): Note[] {
-  const byName = (a: Note, b: Note) => collator.compare(nameOf(a.path), nameOf(b.path))
-  return [...list].sort(sort === "title" ? byName : (a, b) => timeOf(b, sort) - timeOf(a, sort) || byName(a, b))
+  // (each name worked out once, not in every comparison)
+  const named = list.map((n) => ({ n, name: nameOf(n.path), t: timeOf(n, sort) }))
+  const byName = (a: { name: string }, b: { name: string }) => collator.compare(a.name, b.name)
+  return named.sort(sort === "title" ? byName : (a, b) => b.t - a.t || byName(a, b)).map((x) => x.n)
 }
 
 /** The list's headings: Pinned first, then by date (Today, Yesterday, Previous 7 and 30 days, months) unless sorted by
