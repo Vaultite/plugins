@@ -29,5 +29,6 @@ function Strip({ path, place }: { path: string; place: "page" | "sheet" }) {
 }
 
 export default definePlugin({
-  noteTop: { strip: { sort: 0, render: ({ path, place }) => <Strip path={path} place={place} /> } },
+  // (not on paper: a printed page can't switch views)
+  noteTop: { strip: { sort: 0, render: ({ path, place }) => (place === "print" ? null : <Strip path={path} place={place} />) } },
 })
