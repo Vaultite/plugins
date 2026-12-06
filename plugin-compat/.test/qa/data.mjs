@@ -241,7 +241,7 @@ await check("breadcrumbs", async () => {
 })
 
 await check("multi-column-markdown", async () => {
-  await write(`${D}/Columns.md`, "# Columns\n\n--- start-multi-column: cols1\n```column-settings\nNumber of Columns: 2\n```\n\nLeft column text.\n\n--- column-break ---\n\nRight column text.\n\n--- end-multi-column\n")
+  await write(`${D}/Columns.md`, "# Columns\n\nTwo of them.\n\n--- start-multi-column: cols1\n```column-settings\nNumber of Columns: 2\n```\n\nLeft column text.\n\n--- column-break ---\n\nRight column text.\n\n--- end-multi-column\n")
   await open(`${D}/Columns.md`)
   const n = await page.evaluate(() => document.querySelectorAll(".cm-content .mcm-column-div, .cm-content .mcm-column-content").length)
   return ok(n >= 2, "no columns drawn in the editor")
