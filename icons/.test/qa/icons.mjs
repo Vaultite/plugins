@@ -27,7 +27,12 @@ async function open(opts, label, hash = "") {
 }
 async function menuPick(page, label) {
   const it = page.locator("[role=menu] [role=menuitem]", { hasText: label }).first()
-  if (!await until(() => it.isVisible(), 3000)) return false
+  if (!await until(() => it.isVisible(), 1500)) {
+    // (a tab's menu keeps a file's own actions under More file actions)
+    const more = page.locator("[role=menu] [role=menuitem]", { hasText: "More file actions" }).first()
+    if (await more.isVisible()) { await more.hover(); await wait(300) }
+    if (!await until(() => it.isVisible(), 2000)) return false
+  }
   await it.click(); await wait(400); return true
 }
 

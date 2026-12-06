@@ -27,7 +27,7 @@ for (const [label, opts] of [["desktop", { viewport: { width: 1280, height: tall
     check(`${name}: the file drawn`, await until(async () => (await page.locator(first).count()) === 1, 15000), await page.locator(first).count())
     await wait(1200)
     await page.screenshot({ path: `${OUT}org-${label}-${scheme}-${label === "desktop" ? "live" : "reading"}.png` })
-    if (label === "desktop") await page.keyboard.press("Meta+e")
+    if (label === "desktop") await page.keyboard.press("ControlOrMeta+e")
     else await page.locator("button[aria-label=Edit]").first().click()
     const other = label === "desktop" ? "[data-org-doc]" : "[data-org-live] .cm-content"
     check(`${name}: and the other way`, await until(async () => (await page.locator(other).count()) === 1, 8000))
@@ -70,7 +70,7 @@ for (const [label, opts] of [["desktop", { viewport: { width: 1280, height: tall
   check("its menu sets any keyword", await until(() => text().includes("** CANCELLED [#C] Landing page copy"), 6000))
   await page.screenshot({ path: `${OUT}org-desktop-light-edited.png` })
   // The other plugins' extensions come too: ⌘F finds in the editor.
-  await line("Ship it").click(); await page.keyboard.press("Meta+f"); await wait(500)
+  await line("Ship it").click(); await page.keyboard.press("ControlOrMeta+f"); await wait(500)
   await page.keyboard.type("Harbor"); await wait(500)
   const bar = page.locator("[data-find-bar]:not([data-page-find])")
   check("⌘F: the editor's find bar, finding in the file", await bar.count() === 1 && /\d+ of 2/.test(await bar.locator("[data-find-count]").innerText().catch(() => "")), await page.locator("[data-find-bar]").evaluateAll((e) => e.map((x) => x.outerHTML.slice(0, 200))))
@@ -88,14 +88,14 @@ for (const [label, opts] of [["desktop", { viewport: { width: 1280, height: tall
   check("the file changed elsewhere comes in while open", await until(async () => (await line("Changed elsewhere").count()) === 1, 10000))
   await page.keyboard.type("!")
   check("...the cursor kept its place", await until(() => text().includes("- [ ] Ship it!"), 6000), text().slice(700, 950))
-  await page.keyboard.press("Meta+z"); await wait(300)
+  await page.keyboard.press("ControlOrMeta+z"); await wait(300)
   check("undo takes back the user's own edit only", await until(() => text().includes("- [ ] Ship it\n") && text().includes("Changed elsewhere."), 6000))
-  await page.keyboard.press("Meta+z"); await wait(300)
+  await page.keyboard.press("ControlOrMeta+z"); await wait(300)
   check("...and the one before (the keyword)", await until(() => text().includes("** TODO [#C] Landing page copy"), 6000))
   // A fold made here holds in reading.
   await line("Ship the beta").click(); await page.keyboard.press("End"); await page.keyboard.press("Tab"); await wait(500)
   check("Tab folds a headline", await line("Freeze the API").count() === 0)
-  await page.keyboard.press("Meta+e"); await wait(1000)
+  await page.keyboard.press("ControlOrMeta+e"); await wait(1000)
   const doc = page.locator("[data-org-doc]")
   check("the fold holds in reading", await doc.locator(".org-fold.is-folded").count() >= 1 && await doc.locator("li", { hasText: "Freeze the API" }).count() === 0)
   await doc.locator("a", { hasText: "the beta" }).click(); await wait(800)
@@ -103,7 +103,7 @@ for (const [label, opts] of [["desktop", { viewport: { width: 1280, height: tall
   await doc.locator("a", { hasText: "the budget" }).click(); await wait(800)
   const top = await doc.locator("h1.org-h", { hasText: "Budget" }).evaluate((e) => e.getBoundingClientRect().top)
   check("[[*Budget]] scrolls to it", top > 0 && top < 300, top)
-  await page.keyboard.press("Meta+e"); await wait(1000)
+  await page.keyboard.press("ControlOrMeta+e"); await wait(1000)
   await page.evaluate(() => document.querySelector("[data-org-live]")?.scrollIntoView()); await wait(300)
   await ed.locator(".cm-org-link", { hasText: "the budget" }).click(); await wait(600)
   check("live: a link off the cursor's line is followed", (await page.evaluate(() => getSelection()?.anchorNode?.parentElement?.closest(".cm-line")?.textContent ?? "")).includes("Budget"))
@@ -130,7 +130,7 @@ for (const dark of [false, true]) {
     await page.keyboard.press("Tab"); await wait(200)
     await page.keyboard.press("Alt+ArrowRight"); await wait(200)
     check("source: Alt+→ demotes it", (await ed.locator(".cm-line", { hasText: "Ship the beta" }).innerText()).startsWith("** NEXT"))
-    await page.keyboard.press("Meta+z")
+    await page.keyboard.press("ControlOrMeta+z")
   }
   await ctx.close()
 }
@@ -143,7 +143,7 @@ for (const [name, file] of [["embed", `${DIR}/Embeds.md`], ["markdown", `${DIR}/
   const ctx = await browser.newContext({ viewport: { width: 1280, height: tall ? 1600 : 860 }, colorScheme: "light" })
   const page = watch(await ctx.newPage(), { label: name, console: true })
   await page.goto(`${B}#file/${encodeURIComponent(file)}`); await wait(2500)
-  if (name === "markdown") { await page.keyboard.press("Meta+e"); await wait(1000) }
+  if (name === "markdown") { await page.keyboard.press("ControlOrMeta+e"); await wait(1000) }
   if (name === "embed") check("an embed draws the headline", await until(async () => (await page.locator("[data-org-doc] h1.org-h", { hasText: "Budget" }).count()) === 1, 8000))
   await page.screenshot({ path: `${OUT}org-${name}.png` })
   await ctx.close()

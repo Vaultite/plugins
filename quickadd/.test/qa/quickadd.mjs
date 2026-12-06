@@ -37,7 +37,7 @@ async function open(opts, label, hash) {
   await page.keyboard.type("Book the ferry"); await shot(page, "desktop-ask")
   await page.keyboard.press("Enter")
   check("desktop: added under its heading, with the open note's link", await until(() => read("Inbox/Ideas.md").includes("## Ideas\n- Book the ferry (from [[Lisbon trip]])"), 5000), read("Inbox/Ideas.md"))
-  check("desktop: a toast says where, with Open", await until(() => page.getByText("Added to Ideas").isVisible(), 3000))
+  check("desktop: a toast says where, with Open", await until(() => page.locator("[data-sonner-toast]", { hasText: "Added to Ideas" }).first().isVisible(), 3000))
 
   await palette(page, "Quick add", 800)
   const list = page.locator("[role=dialog] [role=option]")
@@ -99,7 +99,7 @@ for (const dark of [false, true]) {
   await shot(page, `phone-settings-${scheme}`)
   if (!dark) {
     await page.goto("about:blank"); await page.goto(`${B}#file/${encodeURIComponent(NOTE)}`); await wait(1800)
-    await page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "p", metaKey: true, bubbles: true })))
+    await page.evaluate((mac) => document.dispatchEvent(new KeyboardEvent("keydown", { key: "p", metaKey: mac, ctrlKey: !mac, bubbles: true })), process.platform === "darwin")
     await wait(500)
     await page.keyboard.type("Quick add: Log idea"); await wait(300); await page.keyboard.press("Enter")
     check("phone: its command asks", await asked(page, "Log idea"))
