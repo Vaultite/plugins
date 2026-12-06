@@ -1,0 +1,29 @@
+{
+  "version": 3,
+  "selectedDraftVaultPath": "Writing/The Lighthouse Keeper/The Lighthouse Keeper (Index).md",
+  "workflows": {
+    "Default Workflow": {
+      "name": "Default Workflow",
+      "description": "Headings and separators.",
+      "steps": [
+        { "id": "strip-frontmatter", "optionValues": {} },
+        { "id": "remove-links", "optionValues": { "remove-wikilinks": true, "remove-external-links": true } },
+        { "id": "prepend-title", "optionValues": { "format": "$3{#} $1", "separator": "\n\n" } },
+        { "id": "concatenate-text", "optionValues": { "separator": "\\n\\n---\\n\\n" } },
+        { "id": "write-to-note", "optionValues": { "target": "manuscript.md", "open-after": true } }
+      ]
+    },
+    "Essay": {
+      "name": "Essay",
+      "description": "One note, cleaned up, saved under Exports.",
+      "steps": [
+        { "id": "strip-frontmatter", "optionValues": {} },
+        { "id": "remove-comments", "optionValues": { "remove-markdown-comments": true, "remove-html-comments": true } },
+        { "id": "remove-links", "optionValues": { "remove-wikilinks": true, "remove-external-links": false } },
+        { "id": "write-to-note", "optionValues": { "target": "/Exports/$1.md", "open-after": false } }
+      ]
+    }
+  },
+  "sceneTemplate": "Templates/Scene.md",
+  "sessionGoal": 750
+}

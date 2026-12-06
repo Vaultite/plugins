@@ -1,0 +1,28 @@
+{
+  "id": "writing-projects",
+  "icon": "feather",
+  "name": "Writing projects",
+  "description": "Novels and long essays as scenes in order: a panel to reorder, nest, add and rename scenes, word counts and a daily goal, and compile into one manuscript note. Reads and writes Longform's format, so its projects open as they are.",
+  "version": "1.0.0",
+  "author": "Vaultite",
+  "repo": "Vaultite/plugins",
+  "apiVersion": 3,
+  "category": "writing",
+  "tint": "indigo",
+  "enhances": ["templates", "export-pdf"],
+  "disclosures": {},
+  "replaces": { "obsidian": ["longform"] },
+  "forAgents": "Writing projects (notes with a `longform` frontmatter entry, Longform's format: `vau docs writing-projects`): `writing_projects_list` shows scenes in order; change them with the writing_projects ops, not by hand.",
+  "settings": {
+    "sessionGoal": { "type": "number", "default": 500, "min": 0, "label": "Session goal", "description": "words to write in a session; 0 for none", "group": "Writing sessions" },
+    "applyGoalTo": { "type": "enum", "values": ["all", "project", "note"], "default": "all", "label": "Goal counts", "labels": { "all": "Every project", "project": "The project shown", "note": "The open note" }, "description": "which words count towards the goal", "group": "Writing sessions" },
+    "startNewSessionEachDay": { "type": "boolean", "default": true, "label": "New session each day", "description": "a session ends at midnight; off, it lasts until you start a new one", "group": "Writing sessions" },
+    "countDeletionsForGoal": { "type": "boolean", "default": false, "label": "Deleted words count against the goal", "description": "words you delete take away from the session's count", "group": "Writing sessions" },
+    "notifyOnGoal": { "type": "boolean", "default": true, "label": "Say when the goal is reached", "description": "a notice once the session's goal is met", "group": "Writing sessions" },
+    "keepSessionCount": { "type": "number", "default": 30, "min": 1, "max": 365, "label": "Sessions kept", "description": "how many past sessions the project tab lists", "group": "Writing sessions", "advanced": true },
+    "showWordCountInStatusBar": { "type": "boolean", "default": true, "label": "Word counts in the status bar", "description": "the open scene's and its project's words, at the bottom of the window" },
+    "numberScenes": { "type": "boolean", "default": false, "label": "Number scenes", "description": "show each scene's number (1, 1.1, 2) in the scene list" },
+    "sceneTemplate": { "type": "string", "label": "Scene template", "description": "the note new scenes start from (Templates/Scene.md), unless a project names its own; unset, Longform's setting if there is one" },
+    "writeProperty": { "type": "boolean", "default": false, "label": "Write scene order into scenes", "description": "keep longform-order and longform-number in each scene's frontmatter, for queries", "advanced": true }
+  }
+}
