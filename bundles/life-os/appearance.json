@@ -11,11 +11,13 @@
   "paneTabBars": false, "dimPanes": true, "paneCards": false,
   "rails": true, "peekShade": false, "sidebarButtons": false, "fileBarFade": "off",
   "lineNumbers": false,
+  "iconPickerEmoji": true,
   "statusBar": null,
   "statusBarMore": [],
   "statusBarLeft": null,
   "fileBar": null,
   "fileBarHidden": [],
   "sidebarHeader": null,
+  "sidebarFoot": null,
   "pullActions": null
 }
