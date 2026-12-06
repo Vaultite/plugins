@@ -157,6 +157,6 @@ exist (\`create: false\` only says where it is and whether it exists). Answers i
   },
   args: ["period"],
   run: async (p, ctx) => periodNote(p.period && p.period !== "today" ? p.period : "day", p.date ? day(p.date) : new Date(), p.offset ?? 0,
-    p.create !== false, ctx.api),
+    p.create !== false, (m, r, b) => ctx.api(m, r, b) as Promise<Obj>),
   text: (r) => r.path + (r.created ? " (made)" : r.exists ? "" : " (not there yet)"),
 })

@@ -116,13 +116,13 @@ plugin.provide("fence:tasks", (ctx: { path: string; text: string; host?: string 
 
 // ---------- writing a task's line
 
-const PATH = { type: "string" as const, format: "path", required: true, description: "the note the task is in (Projects/Lighthouse.md)" }
+const PATH = { type: "string" as const, format: "path", required: true as const, description: "the note the task is in (Projects/Lighthouse.md)" }
 const LINE = { type: "integer" as const, minimum: 1, description: "its line in the note, from 1 (as tasks.list gives it)" }
 const TASK = { type: "string" as const, description: "words of the task's text, when its line isn't known or may have moved" }
 const EXPECT = { type: "string" as const, description: "the line as you last saw it: refused if the line changed since" }
 
 async function fileText(ctx: OpCtx, path: string): Promise<string> {
-  try { return String((await ctx.api("GET", `file?path=${encodeURIComponent(path)}`)).text ?? "") } catch { throw new OpError(`there's no note ${path}`, 404) }
+  try { return String((await ctx.api("GET", `file?path=${encodeURIComponent(path)}`) as { text?: string }).text ?? "") } catch { throw new OpError(`there's no note ${path}`, 404) }
 }
 
 /** The task's line number (0-based) in `text`: by line, checked against `expect`, or found by its words. */

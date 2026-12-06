@@ -7,7 +7,6 @@ import https from "node:https"
 import { isBuiltin } from "node:module"
 import os from "node:os"
 import path from "node:path"
-import type { WebSocket } from "ws"
 import { HTTPError, type Plugin, type Request } from "@vaultite/core/plugins.ts"
 import { real, type Config } from "./config.ts"
 import type { Store } from "./store.ts"
@@ -238,7 +237,7 @@ export function nodeBridge(plugin: Plugin, store: () => Store, config: () => Con
   }, { lock: false })
 
   // Streams: processes, watchers and servers, one socket per Obsidian plugin; all of them end when it closes.
-  plugin.socket("plugin-compat/node/socket", (ws: WebSocket, _req, { query }) => {
+  plugin.socket("plugin-compat/node/socket", (ws, _req, { query }) => {
     const id = query.plugin || "runtime"
     const u = use(id)
     const procs = new Map<number, ChildProcess>(), watchers = new Map<number, fs.FSWatcher>(), servers = new Map<number, http.Server>()
