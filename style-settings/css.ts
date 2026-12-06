@@ -1,6 +1,6 @@
 // Settings' values as CSS: variables (each colour in its declared format) and the classes to put on <body>, the way
 // Obsidian's Style Settings writes them. Shared by the app and the server (no DOM).
-import { keyOf, NAME, type Section, type Setting } from "./parse.ts"
+import { keyOf, NAME, type Section, type Setting } from "./keys.ts"
 
 export type Values = Record<string, unknown>
 export type RGBA = { r: number; g: number; b: number; a: number }

@@ -2,7 +2,7 @@
 // (data.json, with edits not yet saved over them) and the stylesheet made of both, kept on the page.
 import { useSyncExternalStore } from "react"
 import { get, patch, readFile, notifyError } from "@vaultite"
-import { readSettings, type Section } from "./parse.ts"
+import type { Found, Section } from "./keys.ts"
 import { outputOf, stylesheet, type Values } from "./css.ts"
 import { APP, appSection } from "./builtin.ts"
 
@@ -30,6 +30,10 @@ export const getStyleState = () => state
 const count = (secs: Section[]) => secs.reduce((n, s) => n + s.settings.filter((x) => x.type !== "heading" && x.type !== "info-text").length, 0)
 const text = async (path: string) => { try { return (await readFile(path)).text } catch { return "" } }
 
+/** A stylesheet's @settings, the YAML parser loaded only for one that has some (most have none). */
+const readSettings = async (css: string, source: string): Promise<Found> =>
+  (/@settings\b/.test(css) ? (await import("./parse.ts")).readSettings(css, source) : { sections: [], problems: [] })
+
 /** Every stylesheet the vault has, read again: the snippets (on or off) and the Obsidian theme in use. */
 export async function loadSources() {
   const look = await get<Record<string, unknown>>("config/appearance").catch(() => ({} as Record<string, unknown>))
@@ -37,7 +41,7 @@ export async function loadSources() {
   const list = await get<{ name: string }[]>("snippets").catch(() => [])
   const sections: Section[] = [appSection()], off: State["off"] = [], problems: string[] = []
   for (const { name } of list) {
-    const found = readSettings(await text(`.vaultite/snippets/${name}.css`), name)
+    const found = await readSettings(await text(`.vaultite/snippets/${name}.css`), name)
     if (!found.sections.length && !found.problems.length) continue
     if (on.includes(name)) { sections.push(...found.sections); problems.push(...found.problems) }
     else off.push({ name, count: count(found.sections) })
@@ -46,7 +50,7 @@ export async function loadSources() {
   const scheme = typeof look.scheme === "string" ? look.scheme : ""
   if (scheme.startsWith("theme:")) {
     const name = scheme.slice(6)
-    const n = count(readSettings(await text(`.vaultite/themes/${name}/theme.css`), name).sections)
+    const n = count((await readSettings(await text(`.vaultite/themes/${name}/theme.css`), name)).sections)
     if (n) theme = { name, count: n }
   }
   set({ sections, off, theme, problems, snippetsOn: on })

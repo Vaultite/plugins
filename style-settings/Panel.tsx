@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react"
 import { ChevronDown, ChevronRight, RotateCcw } from "lucide-react"
 import { cn, Group, Markdown, runCommandById, SettingField, SettingRow, Switch } from "@vaultite"
-import { keyOf, type Section, type Setting } from "./parse.ts"
+import { keyOf, type Section, type Setting } from "./keys.ts"
 import { parseColor, toHex, valueOf } from "./css.ts"
 import { APP } from "./builtin.ts"
 import { setValue, turnOn, useStyleState } from "./state.ts"
