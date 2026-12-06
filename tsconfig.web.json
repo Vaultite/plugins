@@ -19,6 +19,7 @@
   "include": [
     "*/index.tsx",
     "*/*.d.ts",
-    "../vaultite/web/src/**/*.d.ts"
+    "../vaultite/web/src/**/*.d.ts",
+    "../vaultite/plugins/core/*/types.ts"
   ]
 }
