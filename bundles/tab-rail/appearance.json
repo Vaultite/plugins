@@ -9,11 +9,13 @@
   "paneTabBars": false, "dimPanes": true, "paneCards": false,
   "rails": false, "peekShade": false, "sidebarButtons": false, "fileBarFade": "off",
   "lineNumbers": false,
+  "iconPickerEmoji": true,
   "statusBar": ["vim:mode", "properties:chips", "provenance:origin", "core:view", "core:words", "core:characters", "token-count:tokens"],
   "statusBarMore": [],
   "statusBarLeft": null,
   "fileBar": null,
   "fileBarHidden": [],
   "sidebarHeader": ["workspaces:numbers"],
+  "sidebarFoot": null,
   "pullActions": null
 }
