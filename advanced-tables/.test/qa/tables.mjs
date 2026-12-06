@@ -84,7 +84,7 @@ async function open(opts, label) {
   check("in code: not a table (the editor's Tab)", s.doc.includes("|in|code|\n|-|-|"), s.line)
   await at(page, "Intro"); await k("Tab"); s = await cm(page)
   check("in a paragraph: the editor's Tab", s.doc.startsWith("  Intro") || s.doc.startsWith("\tIntro"), s.doc.slice(0, 20))
-  await page.keyboard.press("Meta+z"); await wait(150)
+  await page.keyboard.press("ControlOrMeta+z"); await wait(150)
   await at(page, "|x|", 1); await k("Tab"); s = await cm(page)
   check("in a callout: aligned with its > kept", s.doc.includes("> | x   | y   |\n> | --- | --- |\n> | 1   | 2   |"), table(s.doc, "> | x"))
 
@@ -119,7 +119,7 @@ async function open(opts, label) {
   await page.evaluate(() => { const v = document.querySelector(".file-view .cm-content").cmTile.root.view; v.dispatch({ changes: { from: 0, insert: "|p|q|\n|-|-|\n|long text|1|\n\n" } }) })
   await at(page, "Intro"); await palette(page, "Format all tables in the note"); s = await cm(page)
   check("format all tables", s.doc.startsWith("| p         | q   |\n| --------- | --- |\n| long text | 1   |") && s.doc.includes("|in|code|"), s.doc.slice(0, 70))
-  check("away from a table, its commands aren't offered", !(await (async () => { await page.keyboard.press("Meta+p"); await wait(300); await page.keyboard.type("Insert row below"); await wait(300); const n = await page.locator("[role=option]", { hasText: "Insert row below" }).count(); await page.keyboard.press("Escape"); return n })()))
+  check("away from a table, its commands aren't offered", !(await (async () => { await page.keyboard.press("ControlOrMeta+p"); await wait(300); await page.keyboard.type("Insert row below"); await wait(300); const n = await page.locator("[role=option]", { hasText: "Insert row below" }).count(); await page.keyboard.press("Escape"); return n })()))
   await page.locator(".file-view .vau-editor .cm-content").first().blur(); await wait(600)
   await page.screenshot({ path: `${OUT}tables-desktop-done.png` })
   await ctx.close()

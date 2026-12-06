@@ -139,6 +139,7 @@ try {
     await go(page, LIST)
     await until(() => page.locator(".cm-content").count(), 8000)
     const boxes = page.locator(".tasks-box")
+    await until(async () => await boxes.count() === 2, 8000) // (the plugin's editor part may come a moment after the note)
     check("[/] and [-] get boxes", await boxes.count() === 2, await boxes.count())
     await shot(page, "desktop-light-note")
     // The editor's own checkbox: the done date comes with it.
@@ -151,14 +152,14 @@ try {
     await until(() => lineOf(LIST, "keeper's log")[0]?.startsWith("- [x]"), 5000)
     check("an in-progress box ticks done", lineOf(LIST, "keeper's log")[0] === `- [x] Write the keeper's log 📅 ${TODAY} ✅ ${TODAY}`, lineOf(LIST, "keeper's log"))
     // Undo takes the tick and the date back together.
-    await page.keyboard.press("Meta+z")
+    await page.keyboard.press("ControlOrMeta+z")
     await until(() => lineOf(LIST, "keeper's log")[0]?.startsWith("- [/]"), 5000)
     check("one Undo takes back the tick and its date", lineOf(LIST, "keeper's log")[0] === `- [/] Write the keeper's log 📅 ${TODAY}`, lineOf(LIST, "keeper's log"))
 
     // Create or edit task, from the palette, on a plain new line.
     await page.locator(".cm-line", { hasText: "Buy paint for the door" }).first().click()
     await wait(300)
-    await page.keyboard.press("Meta+p")
+    await page.keyboard.press("ControlOrMeta+p")
     await page.keyboard.type("Create or edit task")
     await wait(400)
     await page.keyboard.press("Enter")
@@ -175,7 +176,7 @@ try {
     // Toggle task done, from the palette, on the cursor's line.
     await page.locator(".cm-line", { hasText: "Buy paint for the door" }).first().click()
     await wait(300)
-    await page.keyboard.press("Meta+p")
+    await page.keyboard.press("ControlOrMeta+p")
     await page.keyboard.type("Toggle task done")
     await wait(400)
     await page.keyboard.press("Enter")

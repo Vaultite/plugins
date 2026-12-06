@@ -101,7 +101,7 @@ try {
       git(VAULT, "show", "--name-only", "--format=", "HEAD").trim() === NOTE)
     check("the others stay pending", await until(async () => (await row(page, NOTE).count()) === 0 && (await row(page, OTHER_NOTE).count()) === 1, 6000))
     check("the branch line says one to push", await until(async () => /↑?1/.test(await p.locator("[data-git-branch]").innerText()), 4000), await p.locator("[data-git-branch]").innerText())
-    const status = page.locator("footer, [data-statusbar], body").locator("button[aria-label^='Git:']").first()
+    const status = page.locator("footer, [data-statusbar], body").locator("button[data-tip^='Git:']").first() // (named by its tip: its text isn't in it)
     check("the status bar says changes, ahead and the last commit", await until(() => status.count(), 4000) && /2.*↑1/.test(await status.innerText()), await status.innerText().catch(() => null))
     await shot(page, "desktop-light-committed")
 
@@ -141,9 +141,10 @@ try {
     // File history lists the commits beside its own versions.
     await go(page, `view/${enc(`history/${NOTE}`)}`)
     const fh = page.locator("[data-history]")
-    check("File history lists the file's commits", await until(async () => (await fh.locator("[role=option][data-source=git]").count()) === 3, 8000), await fh.locator("[role=option]").allInnerTexts().catch(() => []))
-    await fh.locator("[role=option][data-source=git]", { hasText: "Start the vault's history" }).click()
-    check("and compares one with the file now", await until(() => fh.locator("[data-diff=add]", { hasText: "The lamp is lit at dusk." }).count(), 4000))
+    check("File history lists the file's commits", await until(async () => (await fh.locator("[role=option]:has-text('Alice Park ·')").count()) === 3, 8000), await fh.locator("[role=option]").allInnerTexts().catch(() => []))
+    await fh.locator("[role=option]:has-text('Alice Park ·')", { hasText: "Start the vault's history" }).click()
+    // (File history shows a version's own text, its changes marked)
+    check("and shows one's text", await until(() => fh.locator("[data-history-text]", { hasText: "The lamp is lit at dusk." }).count(), 4000))
     await shot(page, "desktop-dark-file-history")
 
     // The settings sheet: a token kept on the server's machine, never shown again.

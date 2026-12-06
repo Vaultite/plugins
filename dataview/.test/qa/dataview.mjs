@@ -65,7 +65,8 @@ This note is \`= this.file.name\` and Dune got \`= [[Dune]].rating\`.
 `)
 const disk = (p) => readFileSync(abs(p), "utf8")
 
-const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" })
+const { CHROME } = await import(path.join(APP, "web/qa/lib/qa.mjs"))
+const browser = await chromium.launch({ executablePath: CHROME })
 // (a computer's open pane; a phone has one page, #main-scroll)
 let P = "[data-pane]:not([data-kept]) "
 const open = async (ctx, file = NOTE) => {
@@ -112,7 +113,7 @@ try {
       check("a mistake is said calmly", (await page.locator(`${P}[data-dv-error]`).textContent()).includes("expected FROM, WHERE"))
       check("dataviewjs: a note, not its code run", (await page.locator(`${P}[data-dv-js]`).textContent()).includes("doesn't run"))
       await page.locator(`${P}h1, ${P}.cm-line`).first().click()
-      await page.keyboard.press("Meta+Home")
+      await page.keyboard.press("ControlOrMeta+Home")
       const inline = await until(async () => { const t = await page.locator(`${P}.cm-dv-inline`).allTextContents(); return t.length === 2 && !t.includes("…") && t })
       check("inline queries: their values off the cursor's line", inline && inline[0] === "Queries" && inline[1] === "9", inline)
 
@@ -142,7 +143,7 @@ try {
     await page.locator(`${P}.cm-content`).first().click({ position: { x: 5, y: 5 } }).catch(() => {})
     await shoot(page, `desktop-${scheme}`)
     // Reading view: the same, inline values too.
-    await page.keyboard.press("Meta+e"); await wait(800)
+    await page.keyboard.press("ControlOrMeta+e"); await wait(800)
     if (scheme === "light") {
       const read = await until(async () => { const t = await page.locator(`${P}.cm-dv-inline`).allTextContents(); return t.length === 2 && !t.includes("…") && t })
       check("reading view: inline values", read && read[0] === "Queries", read)

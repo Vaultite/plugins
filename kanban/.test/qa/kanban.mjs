@@ -35,11 +35,11 @@ async function open(ctxOpts, label) {
 }
 const card = (page, lane, i) => page.locator(`[data-kanban-lane="${lane}"] [data-kanban-card="${i}"]`)
 /** The mouse from the middle of one element to a point, in steps (the app's drag starts after 5px). */
-async function mouseDrag(page, from, to) {
-  const a = await from.boundingBox()
-  await page.mouse.move(a.x + a.width / 2, a.y + Math.min(14, a.height / 2))
+async function mouseDrag(page, from, to, left = false) {
+  const a = await from.boundingBox(), x = left ? a.x + 30 : a.x + a.width / 2 // (left: a lane at the edge shows only part)
+  await page.mouse.move(x, a.y + Math.min(14, a.height / 2))
   await page.mouse.down()
-  await page.mouse.move(a.x + a.width / 2 + 8, a.y + 20, { steps: 3 })
+  await page.mouse.move(x + 8, a.y + 20, { steps: 3 })
   await page.mouse.move(to.x, to.y, { steps: 14 })
   await wait(150)
   const line = await page.locator("[data-kanban-drop]").count()
@@ -77,12 +77,13 @@ async function mouseDrag(page, from, to) {
   check("a card dragged down its own lane", await until(() => lanes()[0][1]?.startsWith("Draft the Lighthouse"), 3000), lanes())
   // Into the complete lane: ticked.
   const done1 = await card(page, 2, 0).boundingBox()
-  await mouseDrag(page, card(page, 1, 0), { x: done1.x + done1.width / 2, y: done1.y + done1.height - 2 })
+  // (its left: a narrow window shows only part of the lane)
+  await mouseDrag(page, card(page, 1, 0), { x: done1.x + 24, y: done1.y + done1.height - 2 })
   check("a card dragged into the complete lane is ticked", await until(() => read().includes("- [x] Ship the beta to Bob Lee\n- [x] Fix the onboarding copy #web"), 3000), lanes())
   // A lane by its heading: Done before Doing.
   const head = page.locator('[data-kanban-lane="2"] [data-kanban-lane-head]')
   const doingLane = await page.locator('[data-kanban-lane="1"]').boundingBox()
-  await mouseDrag(page, head, { x: doingLane.x + 20, y: doingLane.y + 30 })
+  await mouseDrag(page, head, { x: doingLane.x + 20, y: doingLane.y + 30 }, true)
   check("a lane dragged by its heading moves with its cards", await until(() => k.parseBoard(read()).lanes.map((l) => l.title).join() === "Backlog,Done,Doing,Empty lane", 3000),
     k.parseBoard(read()).lanes.map((l) => l.title))
   check("the collapsed flags follow the lanes", JSON.stringify(k.parseBoard(read()).settings["list-collapse"]) === "[false,false,false,true]")
@@ -104,7 +105,7 @@ async function mouseDrag(page, from, to) {
   // Edit a card in place: double-click, Shift+Enter for a second line, Enter keeps it.
   await card(page, 1, 0).dblclick()
   await page.locator("[data-kanban-card][data-editing] .cm-content").waitFor()
-  await page.keyboard.press("Meta+a"); await page.keyboard.type("Fix the onboarding copy #web")
+  await page.keyboard.press("ControlOrMeta+a"); await page.keyboard.type("Fix the onboarding copy #web")
   await page.keyboard.press("Shift+Enter"); await page.keyboard.type("and the welcome email")
   await page.keyboard.press("Enter")
   check("a card edited in place: a second line indented under it", await until(() => read().includes("- [ ] Fix the onboarding copy #web\n\tand the welcome email\n- [x] Update"), 3000), read().split("\n").slice(16, 20))
@@ -131,9 +132,9 @@ async function mouseDrag(page, from, to) {
   check("an agent's card shows", await until(async () => (await page.locator('[data-kanban-lane="3"]').textContent()).includes("Added by an agent"), 4000))
 
   // Editing view is the Markdown.
-  await page.keyboard.press("Meta+e"); await wait(800)
+  await page.keyboard.press("ControlOrMeta+e"); await wait(800)
   check("⌘E: the board's Markdown in the editor", (await page.locator(".cm-content").first().textContent()).includes("## Backlog") && !(await page.locator("[data-kanban-lane]").count()))
-  await page.keyboard.press("Meta+e"); await wait(800)
+  await page.keyboard.press("ControlOrMeta+e"); await wait(800)
   check("and back to the board", await page.locator("[data-kanban-lane]").count() === 5)
   await reset()
 

@@ -84,7 +84,7 @@ for (const [label, opts] of [["desktop", { viewport: { width: 1280, height: 860 
   const text = read(path)
   check(`${label}: prompt and suggester answers, dates`, text.includes(`# ${topic} (sync)`) && /, week \d+/.test(text), text)
   check(`${label}: the cursor went where tp.file.cursor() was, the mark gone`, !text.includes("tp.file.cursor") && await until(() => page.evaluate(() => {
-    const sel = window.getSelection(); return sel?.anchorNode?.parentElement?.closest(".cm-line")?.textContent?.startsWith("-")
+    const sel = window.getSelection(); return sel?.anchorNode?.parentElement?.closest(".cm-line")?.textContent?.match(/^\s*[-•]/) // (the editor draws a list mark as a bullet)
   }), 3000), text)
   await page.keyboard.type("Spoke about it")
   check(`${label}: typing goes there`, await until(() => read(path).includes("- Spoke about it\n"), 4000), read(path))

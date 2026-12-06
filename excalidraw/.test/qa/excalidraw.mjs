@@ -73,9 +73,9 @@ check("no conflict banner", !(await page.locator("[role=alert]").count()))
 
 // Reading is view mode; source is the JSON.
 await page.keyboard.press("Escape")
-await page.keyboard.press("Meta+e"); await wait(600)
+await page.keyboard.press("ControlOrMeta+e"); await wait(600)
 check("⌘E with the canvas focused reaches the app: reading", await page.locator(".excalidraw--view-mode").count())
-await page.keyboard.press("Meta+e"); await wait(600)
+await page.keyboard.press("ControlOrMeta+e"); await wait(600)
 check("and back to editing", !(await page.locator(".excalidraw--view-mode").count()))
 await palette(page, "Switch to reading view")
 check("reading view is Excalidraw's view mode", await page.locator(".excalidraw--view-mode").count())

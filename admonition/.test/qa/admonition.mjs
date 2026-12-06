@@ -56,7 +56,7 @@ for (const [label, opts] of [["desktop", { viewport: { width: 1280, height: 860 
       await folded.locator("summary").click(); await wait(300)
       check("desktop: a folded one opens", await folded.evaluate((e) => e.open))
       // Reading view too.
-      await page.keyboard.press("Meta+e"); await wait(800)
+      await page.keyboard.press("ControlOrMeta+e"); await wait(800)
       check("desktop: in reading view too", await until(async () => (await pane.locator(".callout[data-callout=tip]").count()) === 2, 4000))
       await page.screenshot({ path: `${OUT}admonition-desktop-reading.png` })
     }
