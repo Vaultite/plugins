@@ -185,7 +185,7 @@ await check("periodic-notes", async () => {
 })
 
 await check("obsidian-advanced-uri", async () => {
-  await write(`${D}/Links.md`, `# Links\n\n[adv](obsidian://advanced-uri?filepath=Projects%2FLighthouse.md)\n\n[open](obsidian://open?vault=Any&file=Notes%2FTable)\n\n[write](obsidian://advanced-uri?filepath=${encodeURIComponent(`${D}/Adv.md`)}&data=hello&mode=append)\n`)
+  await write(`${D}/Links.md`, `# Links\n\nWhere they go.\n\n[adv](obsidian://advanced-uri?filepath=Projects%2FLighthouse.md)\n\n[open](obsidian://open?vault=Any&file=Notes%2FTable)\n\n[write](obsidian://advanced-uri?filepath=${encodeURIComponent(`${D}/Adv.md`)}&data=hello&mode=append)\n`)
   await open(`${D}/Links.md`)
   await click(".cm-link[data-url^='obsidian://advanced-uri?filepath=Projects']")
   if (!await until(async () => ((await active()) === "Projects/Lighthouse.md" ? true : null), 5000).catch(() => false)) return { state: "fails", why: "advanced-uri link didn't open the note" }
