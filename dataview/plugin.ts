@@ -30,8 +30,10 @@ function links() {
     files.push({ path: rel, aliases: (Array.isArray(aliases) ? aliases : aliases ? [aliases] : []).map(String), archived: e.archived })
   }
   for (const rel of vault.others.keys()) files.push({ path: rel })
-  const names = JSON.stringify(files.map((f) => [f.path, f.aliases]))
-  const resolver = linking?.names === names ? linking.resolver : linkResolver(files), now = new Map<string, string | null>()
+  // (the same names keep the same string: pages compare it by identity, not ~40 bytes a file each)
+  const json = JSON.stringify(files.map((f) => [f.path, f.aliases, !!f.archived])), same = linking?.names === json
+  const names = same ? linking!.names : json
+  const resolver = same ? linking!.resolver : linkResolver(files), now = new Map<string, string | null>()
   const resolve = (t: string) => { let r = now.get(t); if (r === undefined) now.set(t, r = resolver(t)); return r }
   return linking = { version, names, resolver, resolve }
 }
