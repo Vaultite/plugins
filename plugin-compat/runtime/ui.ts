@@ -6,6 +6,7 @@ import { dismissNotice, menuShowing, namedIcon, notify, openMenu, type MenuItem 
 import { Component, Events } from "./core.ts"
 import { createEl } from "./dom.ts"
 import { changed } from "./state.ts"
+import { createElement, type CSSProperties } from "react"
 
 // --- icons: Lucide's, by name, from the server (plugin.ts); Obsidian's older names mapped
 
@@ -71,7 +72,17 @@ export function setIcon(el: HTMLElement, id: string) {
   const i = getIcon(id)
   if (i) el.append(i)
 }
-export const addIcon = (id: string, svg: string) => { custom.set(id, svg) }
+export const addIcon = (id: string, svg: string) => { custom.set(id, svg); customIcons.delete(id) }
+/** A plugin's own icon (addIcon) as the app's icons are, for its menus: drawn as getIcon draws it. */
+type AppIcon = (p: { className?: string; style?: CSSProperties }) => ReturnType<typeof createElement>
+const customIcons = new Map<string, AppIcon>()
+function customIcon(id: string): AppIcon | null {
+  if (!custom.has(id)) return null
+  let c = customIcons.get(id)
+  if (!c) customIcons.set(id, c = ({ className, style }) => createElement("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 100 100", fill: "currentColor",
+    className: `svg-icon ${id} ${className ?? ""}`, style, dangerouslySetInnerHTML: { __html: custom.get(id) ?? "" } }))
+  return c
+}
 export const removeIcon = (id: string) => { custom.delete(id) }
 export const getIconIds = () => [...custom.keys(), ...Object.keys(icons().icons).map((n) => `lucide-${n}`)]
 /** The app's own tooltip (data-tip), above or wherever `placement` says. */
@@ -806,7 +817,7 @@ export class Menu extends Component {
         const sep = out.length > 0 && (last === null || last !== it.section)
         last = it.section
         const label = it.titleEl.textContent ?? ""
-        const icon = it.icon ? namedIcon(nameOf(it.icon)) ?? undefined : undefined
+        const icon = it.icon ? customIcon(it.icon) ?? namedIcon(nameOf(it.icon)) ?? undefined : undefined
         const run = () => { this.hide(); it.callback?.(new MouseEvent("click")) }
         out.push([{ label, icon, run, sep, disabled: it.disabled || undefined, danger: it.warning || undefined, checked: it.checked ?? undefined,
           caption: it.label || undefined, items: it.submenu ? it.submenu.rows() : undefined }, it.section.split(".")[0]])

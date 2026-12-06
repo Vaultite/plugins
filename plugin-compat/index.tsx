@@ -75,6 +75,8 @@ function Fence({ lang, ctx }: { lang: string; ctx: BlockCtx }) {
   return <div ref={ref} className="plugin-compat-fence markdown-rendered" data-fence={lang} />
 }
 
+const TYPING = "input, textarea, [contenteditable=''], [contenteditable='true'], .cm-content"
+
 /** A leaf's view, its own element put into the page while drawn; told when its size changes. */
 function LeafHost({ leaf }: { leaf: WorkspaceLeaf }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -90,8 +92,12 @@ function LeafHost({ leaf }: { leaf: WorkspaceLeaf }) {
     const ro = new ResizeObserver(() => { fill(); leaf.onResize() })
     ro.observe(el)
     setTimeout(fill, 1500)
+    // (a right-click in it is the view's, as in Obsidian: its own menu shows alone, not over its panel's, on the panel's name;
+    // the browser's only where one types, as the app's; a finger's hold, the app's own event, is left as the view left it)
+    const own = (e: MouseEvent) => { e.stopPropagation(); if (e.isTrusted && !(e.target as Element).closest?.(TYPING)) e.preventDefault() }
+    el.addEventListener("contextmenu", own)
     // (still open, out of sight: parked in the page, as a hidden tab's view is in Obsidian)
-    return () => { ro.disconnect(); if (leaf.opened && leaf.view === view) moveInto(parking(), view.containerEl); else view.containerEl.remove() }
+    return () => { el.removeEventListener("contextmenu", own); ro.disconnect(); if (leaf.opened && leaf.view === view) moveInto(parking(), view.containerEl); else view.containerEl.remove() }
   }, [leaf, leaf.view])
   return <div ref={ref} className="plugin-compat-leaf workspace-leaf mod-active" data-type={leaf.view.getViewType()} />
 }
