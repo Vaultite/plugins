@@ -1,8 +1,14 @@
 // Today on a throwaway server: routines ticked in a day's daily note (routine.check), routine.list, its block as text,
 // vau today, and a tick in a daily note Obsidian's settings name.   node today/.test/test.ts
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
 import { check, done, serve } from "../../testkit.ts"
 
-const s = await serve(["today"])
+// (a home of its own and no claude on the path: the Today page's plan limits would ask this machine's Claude Code)
+const home = fs.mkdtempSync(path.join(os.tmpdir(), "vaultite-today-home-"))
+process.once("exit", () => fs.rmSync(home, { recursive: true, force: true }))
+const s = await serve(["today"], { env: { HOME: home, CLAUDE_CONFIG_DIR: path.join(home, ".claude"), PATH: [path.dirname(process.execPath), "/usr/bin", "/bin"].join(path.delimiter) } })
 try {
   const run = (id: string, params: unknown) => s.api("POST", `ops/${id}`, params)
   const exists = (p: string) => { try { s.read(p); return true } catch { return false } }

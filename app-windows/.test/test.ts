@@ -10,7 +10,7 @@ try {
   const [bc, bundle] = await s.api("GET", `plugins/app-windows/${p.bundle}/bundle.js`)
   check("its bundle has its command, asking for the desktop app's windows", bc === 200 && bundle.includes("`app-windows:open`") && bundle.includes(".appWindows"), bundle.slice(0, 200))
   const docs = s.vau("docs", "app-windows")
-  check("its docs say how to open an app in a tab", docs.includes("view:app/<bundle id>") && docs.includes("`newWindows` (true or false, default true)"), docs.slice(0, 300))
+  check("its docs say how to open an app in a tab", docs.includes("view:app/<bundle id>") && /`newWindows`[^(\n]*\(true or false, default true\)/.test(docs), docs.slice(0, 300))
   s.vau("plugin", "off", "app-windows")
   const [, after] = await s.api("GET", "plugins")
   check("off: not loaded", !after.find((x: { id: string }) => x.id === "app-windows").loaded)

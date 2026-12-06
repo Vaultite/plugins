@@ -210,8 +210,8 @@ const throws = (f: () => unknown, re: RegExp) => { try { f(); return false } cat
   const twice = (n: number, f = "(x) => [x, x]") => `((d) => ${"d(".repeat(n)}[1]${")".repeat(n)})(${f})`
   const t3 = Date.now(), doubled = [b(`${twice(28)} = ${twice(28)}`, 250), b(twice(6, `(x) => map(split("x" * 50, ""), (i) => x)`), 250)]
   check("bounded: a value that holds itself many times over stops, before it's walked", doubled.every((x) => String(x).startsWith("error:")) && Date.now() - t3 < 2000, [doubled, Date.now() - t3])
-  let wide: unknown
-  try { wide = execute(parseQuery(`TABLE big, big, big FLATTEN [map(split("x" * 9000, ""), (c) => [c, c, c, c, c])] AS big FLATTEN split("x" * 300, "") AS n`), { ...ctx(), bounded: { until: Date.now() + 250 } }) } catch (e) { wide = `error: ${(e as Error).message}` }
+  let wide: unknown // (time enough that the size stops it, not the clock, on a busy machine)
+  try { wide = execute(parseQuery(`TABLE big, big, big FLATTEN [map(split("x" * 9000, ""), (c) => [c, c, c, c, c])] AS big FLATTEN split("x" * 300, "") AS n`), { ...ctx(), bounded: { until: Date.now() + 5000 } }) } catch (e) { wide = `error: ${(e as Error).message}` }
   check("bounded: what a query shows in all is bounded too (a cell made cheaply is still written out whole)", /too much to show/.test(String(wide)), String(wide).slice(0, 80))
   check("bounded: an ordinary query runs as ever", b(`[[Dune]].rating`) === 9 && inline(`regextest("a+", "aa")`) === true)
 }
