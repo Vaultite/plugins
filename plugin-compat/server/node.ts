@@ -18,6 +18,12 @@ type Usage = { modules: Record<string, number>; calls: Record<string, number>; h
 
 const handles = new Map<number, unknown>()
 let nextHandle = 1
+// A handle the page no longer has. A file left open is closed here: Node 26 ends the server when GC finds one open.
+function release(h: number) {
+  const o = handles.get(h) as Any
+  handles.delete(h)
+  if (o?.constructor?.name === "FileHandle" && o.fd >= 0) o.close().catch(() => {})
+}
 const STAT_KEYS = ["dev", "ino", "mode", "nlink", "uid", "gid", "rdev", "size", "blksize", "blocks", "atimeMs", "mtimeMs", "ctimeMs", "birthtimeMs"]
 
 export function encode(v: unknown, seen = 0): Any {
@@ -46,7 +52,8 @@ export function encode(v: unknown, seen = 0): Any {
   // Anything else (a database, a hash, a statement): kept here, called through its handle.
   const id = nextHandle++
   handles.set(id, v)
-  const methods = new Set<string>()
+  // (its own functions too: Node 26's FileHandle has close() on the object, not its prototype)
+  const methods = new Set<string>(Object.getOwnPropertyNames(v).filter((k) => typeof (v as Any)[k] === "function"))
   for (let p = proto; p && p !== Object.prototype; p = Object.getPrototypeOf(p)) {
     for (const k of Object.getOwnPropertyNames(p)) if (k !== "constructor" && typeof (v as Any)[k] === "function") methods.add(k)
   }
@@ -174,7 +181,7 @@ export function nodeBridge(plugin: Plugin, store: () => Store, config: () => Con
   plugin.route("POST", "plugin-compat/node/call", async (req) => {
     const b = req.body as { plugin?: string; mod?: string; path?: string; args?: Any[]; h?: number; ctor?: boolean; get?: boolean; release?: number[] }
     const id = await check(req.http, b.plugin)
-    for (const h of b.release ?? []) handles.delete(h)
+    for (const h of b.release ?? []) release(h)
     if (b.path === undefined) return { ok: null }
     const u = use(id)
     if (b.mod) { count(u.modules, b.mod); count(u.calls, `${b.mod}.${b.path}`) }
