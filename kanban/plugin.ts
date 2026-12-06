@@ -16,7 +16,7 @@ const boards = () => [...plugin.vault.entries]
 
 async function read(ctx: OpCtx, path: string) {
   let text: string
-  try { text = String((await ctx.api("GET", `file?path=${encodeURIComponent(path)}`)).text ?? "") } catch { throw new OpError(`there's no board ${path}: kanban.list lists them`, 404) }
+  try { text = String((await ctx.api("GET", `file?path=${encodeURIComponent(path)}`) as { text?: string }).text ?? "") } catch { throw new OpError(`there's no board ${path}: kanban.list lists them`, 404) }
   if (!isBoard(text)) throw new OpError(`${path} isn't a board (no kanban-plugin in its frontmatter): kanban.list lists the boards`)
   return text
 }
@@ -57,8 +57,8 @@ function card(b: Board, which: string, from?: string): CardRef & { card: Card } 
   throw new OpError(`${hits.length} cards say "${w}": ${hits.slice(0, 6).map((h) => `${b.lanes[h.lane].title} ${h.index + 1} (${h.card.text.split("\n")[0].slice(0, 50)})`).join("; ")}. Give more of its words, or from and its number`)
 }
 
-const PATH = { type: "string" as const, format: "path", required: true, description: "the board's vault path (Boards/Launch.md): kanban.list lists them" }
-const CARD = { type: "string" as const, required: true, description: "words of the card's text, or its number in the lane `from` names" }
+const PATH = { type: "string" as const, format: "path", required: true as const, description: "the board's vault path (Boards/Launch.md): kanban.list lists them" }
+const CARD = { type: "string" as const, required: true as const, description: "words of the card's text, or its number in the lane `from` names" }
 const FROM = { type: "string" as const, description: "the lane the card is in, by name or number from 1 (to tell cards apart)" }
 const shown = (r: { board: Summary }) => summaryText(r.board)
 
@@ -200,7 +200,7 @@ complete (cards moved there are ticked).
     if (!title) throw new OpError("a board needs a name")
     const folder = (p.folder ?? home()).replace(/^\/+|\/+$/g, "")
     const lanes = p.lanes?.map((l) => l.trim()).filter(Boolean)
-    const made = await ctx.api("POST", "file", { path: `${folder ? `${folder}/` : ""}${title}.md`, text: newBoard(lanes?.length ? lanes : undefined), unique: true })
+    const made = await ctx.api("POST", "file", { path: `${folder ? `${folder}/` : ""}${title}.md`, text: newBoard(lanes?.length ? lanes : undefined), unique: true }) as { path: string; text?: string }
     const path = String(made.path)
     return { path, board: summarize(parseBoard(String(made.text ?? "")), name(path)) }
   },

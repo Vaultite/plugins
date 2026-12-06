@@ -64,7 +64,7 @@ has none); finishing it, status done (and finished, today). A new book is a file
     if (st === "done" && !b.finished) patch.finished = today()
     if (rating !== undefined) patch.rating = rating
     if (!Object.keys(patch).length) throw new OpError("say what changed: page, status or rating")
-    const r = await ctx.api("PUT", `books/${encodeURIComponent(b.id)}`, patch)
+    const r = await ctx.api("PUT", `books/${encodeURIComponent(b.id)}`, patch) as { id: string; title: string; status: string; current_page: number | null; total_pages: number | null }
     return { path: `${r.id}.md`, title: r.title, status: r.status, current_page: r.current_page, total_pages: r.total_pages }
   },
   text: (r) => `${r.title}: ${r.status}${r.current_page ? `, page ${r.current_page}${r.total_pages ? ` of ${r.total_pages}` : ""}` : ""}.`,

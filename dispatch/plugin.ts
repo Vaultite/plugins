@@ -103,7 +103,7 @@ action).
     let r: { id: string; path: string; shown: boolean; handed: boolean; running?: boolean; machine?: string; account?: string }
     try {
       r = await ctx.op("terminal.run", { path: rel, ...what, ...(machine ? { machine } : {}), ...(account ? { account } : {}),
-        ...((open ?? a.open) !== undefined ? { open: open ?? a.open } : {}), ...(allow ? { allow } : {}), ...(again ? { again } : {}) })
+        ...((open ?? a.open) !== undefined ? { open: open ?? a.open } : {}), ...(allow ? { allow } : {}), ...(again ? { again } : {}) }) as typeof r
     } catch (e) {
       if (e instanceof OpError && e.status === 404 && /no operation 'terminal\.run'/.test(e.message)) throw new OpError("Dispatch needs a newer Vaultite (with terminal.run)", 409)
       throw e
