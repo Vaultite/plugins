@@ -27,8 +27,11 @@ function settings(): Settings {
 
 // ---------- the index
 
-const files = new Map<string, { ns: bigint; filter: string; tasks: Found[] }>()
+const files = new Map<string, { ns: bigint; filter: string; tasks: Found[]; sig: string }>()
 let all: { version: number; filter: string; tasks: Found[] } | null = null
+/** Goes up when any note's tasks change (a line, its text or heading), not on every save: answers are kept by it. */
+let gen = 0
+const sigOf = (ts: Found[]) => ts.map((t) => `${t.line}\u0001${t.heading}\u0001${t.text}`).join("\u0002")
 
 /** Every task in the vault's notes outside dot folders (the templates' and samples' too: answer leaves them out). */
 function allTasks(): Found[] {
@@ -41,12 +44,14 @@ function allTasks(): Found[] {
     seen.add(rel)
     let f = files.get(rel)
     if (!f || f.ns !== e.stat.ns || f.filter !== filter) {
-      f = { ns: e.stat.ns, filter, tasks: tasksOf(rel, e, filter) }
+      const tasks = tasksOf(rel, e, filter), sig = sigOf(tasks)
+      if ((f?.sig ?? "") !== sig || f?.filter !== filter) gen++
+      f = { ns: e.stat.ns, filter, tasks, sig }
       files.set(rel, f)
     }
     out.push(...f.tasks)
   }
-  for (const k of files.keys()) if (!seen.has(k)) files.delete(k)
+  for (const [k, f] of files) if (!seen.has(k)) { files.delete(k); if (f.sig) gen++ }
   all = { version: v.version, filter, tasks: out }
   return out
 }
@@ -72,12 +77,23 @@ function shown(t: Found, today: string, s: Settings, blocked: boolean): Shown {
   }
 }
 
-/** A query's answer: its groups of tasks as the app draws them. */
+/** A query's answer: its groups of tasks as the app draws them. Kept while no note's tasks changed (typing elsewhere in
+ *  a note asks again on each save: the same answer, not the query run again). */
+const answers = new Map<string, Answer>()
 function answer(q: string, path: string): Answer {
   const s = settings(), today = localToday()
   // Templates' and sample folders' tasks (the app's plain folders) only for a query in that folder.
   const plain = plugin.vault.plain().map((p) => `${p.replace(/\/$/, "")}/`), here = plain.find((p) => path.startsWith(p))
-  const tasks = allTasks().filter((t) => { const p = plain.find((d) => t.path.startsWith(d)); return !p || p === here })
+  const all = allTasks(), key = JSON.stringify([gen, q, path, today, s, plain])
+  const kept = answers.get(key)
+  if (kept) return kept
+  const made = answerOf(q, path, s, today, plain, here, all)
+  answers.set(key, made)
+  for (const k of answers.keys()) if (answers.size > 100 || !k.startsWith(`[${gen},`)) answers.delete(k)
+  return made
+}
+function answerOf(q: string, path: string, s: Settings, today: string, plain: string[], here: string | undefined, all: Found[]): Answer {
+  const tasks = all.filter((t) => { const p = plain.find((d) => t.path.startsWith(d)); return !p || p === here })
   const r = runQuery(parseQuery(q, today, path, s.globalQuery), tasks, today)
   const ids = new Map<string, boolean>()
   for (const t of tasks) if (t.id && !isDone(t)) ids.set(t.id, true)
