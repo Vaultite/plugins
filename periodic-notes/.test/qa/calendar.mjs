@@ -97,7 +97,7 @@ for (const dark of [false, true]) {
   check(`phone ${scheme}: the calendar in the drawer`, await until(() => c.isVisible(), 4000))
   await c.scrollIntoViewIfNeeded(); await wait(300)
   const cell = await c.locator(`[data-date="${today}"]`).boundingBox(), row = await page.locator("[data-phone-drawer] [data-tree-path]").first().boundingBox()
-  check(`phone ${scheme}: a day is at least as tall as the drawer's rows`, cell && row && cell.height >= row.height && cell.width >= row.height, [cell, row])
+  check(`phone ${scheme}: a day is at least as tall as the drawer's rows`, cell && row && cell.height >= row.height - 1 && cell.width >= row.height - 1, [cell, row]) // (within a pixel: 8 columns in the drawer)
   const box = await c.boundingBox()
   check(`phone ${scheme}: fits the drawer`, box && box.x >= 0 && box.x + box.width <= 390, box)
   await shot(page, `phone-drawer-${scheme}`)
