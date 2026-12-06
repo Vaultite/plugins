@@ -247,8 +247,8 @@ function List({ store, notes, s, save, place, active }: { store: Store; notes: N
     [sorted, found, q]) // eslint-disable-line react-hooks/exhaustive-deps
   const groups = useMemo(() => groupNotes(shown, place === "recent" ? null : sort, pinned, new Date(), month), [shown, sort, pinned, place])
   useSelectable(ID, { menu: (keys) => filesMenu(keys), noun: ["note", "notes"] })
-  // What's dragged, asked once here and passed on as text: a drag moves many times a second, the rows stay as they are.
-  const d = useDrag(), dragged = d?.item.from === "row" ? pathsOf(d.item).join("\n") : ""
+  // What's dragged, as text: a drag moves many times a second, the list is drawn again only when what's dragged changes.
+  const dragged = useDrag((d) => (d?.item.from === "row" ? pathsOf(d.item).join("\n") : ""))
   const sortMenu = (e: React.MouseEvent) => menuBelow(e, SORTS.map((o) => ({ label: SORT_LABEL[o], checked: o === sort,
     run: () => {
       const rest = Object.fromEntries(Object.entries(s.sorts ?? {}).filter(([k]) => k !== place))
