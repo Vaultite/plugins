@@ -38,10 +38,14 @@ function usePreviews(notes: Note[]) {
     const want = notes.filter((n) => previews.get(n.path)?.m !== n.mtime)
     if (!want.length) return
     let live = true
-    post<Record<string, [string, string]>>(`${ID}/previews`, { paths: want.map((n) => n.path) }).then((r) => {
-      for (const n of want) { const x = r[n.path]; if (x) previews.set(n.path, { m: n.mtime, text: snippet(x[0]), image: x[1] }) }
-      if (live) redraw()
-    }, () => {})
+    // (2000 a request: the server answers no more)
+    for (let i = 0; i < want.length; i += 2000) {
+      const some = want.slice(i, i + 2000)
+      post<Record<string, [string, string]>>(`${ID}/previews`, { paths: some.map((n) => n.path) }).then((r) => {
+        for (const n of some) { const x = r[n.path]; if (x) previews.set(n.path, { m: n.mtime, text: snippet(x[0]), image: x[1] }) }
+        if (live) redraw()
+      }, () => {})
+    }
     return () => { live = false }
   }, [notes])
   return n
