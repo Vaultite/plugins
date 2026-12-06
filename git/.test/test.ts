@@ -241,6 +241,19 @@ try {
   const [, c2] = await api("POST", "ops/git.commit", { message: "Wrote a note", files: ["Notes/Agent work.md"] })
   const [, s1] = await api("GET", "git/status")
   check("server: an agent's commit takes only its file", c2.committed?.files.join() === "Notes/Agent work.md" && s1.files.some((f: { path: string }) => f.path === "ME.md"), { c2, files: s1.files })
+  // A save to a note git already shows as changed asks git nothing; a new file, a deletion or git's own change asks again.
+  const heard = (rel: string, text: string | null) => until(async () => { const [c, f] = await api("GET", `file?path=${encodeURIComponent(rel)}`); return text === null ? c === 404 : f?.text === text }, 5000)
+  type F = { path: string; staged: boolean; unstaged: boolean; untracked: boolean }
+  const files = async () => ((await api("GET", "git/status"))[1].files as F[])
+  fs.appendFileSync(path.join(vault, "ME.md"), "Again.\n"); await heard("ME.md", fs.readFileSync(path.join(vault, "ME.md"), "utf8"))
+  check("server: saved again, a changed note still shows changed", (await files()).some((f) => f.path === "ME.md" && f.unstaged))
+  fs.writeFileSync(path.join(vault, "Notes/Brand new.md"), "New.\n"); await heard("Notes/Brand new.md", "New.\n")
+  check("server: a new note shows at once", (await files()).some((f) => f.path === "Notes/Brand new.md" && f.untracked))
+  fs.rmSync(path.join(vault, "Notes/Brand new.md")); await heard("Notes/Brand new.md", null)
+  check("server: deleted, it's gone from the changes", !(await files()).some((f) => f.path === "Notes/Brand new.md"))
+  sh(vault, "add", "ME.md")
+  check("server: staged outside the app, it shows staged", (await files()).some((f) => f.path === "ME.md" && f.staged))
+  sh(vault, "reset", "-q", "ME.md")
   // A remote: the bare one's clone C makes a conflict.
   const bare = path.join(TMP, "server-remote.git")
   sh(TMP, "init", "-q", "--bare", bare)

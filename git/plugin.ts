@@ -96,6 +96,27 @@ function setConflicts(list: string[]) {
 plugin.state(() => ({ git: { conflicts: conflictsNow() } }))
 const FILES_SHOWN = 1000
 
+/** The last full read of the repository, and the vault's files changed since. */
+type Kept = { repo: Repo; stat: Awaited<ReturnType<typeof status>>; last: Awaited<ReturnType<typeof lastCommit>>; names: string[]; sig: string; at: number
+  dirty: Dirty; shown: Map<string, Awaited<ReturnType<typeof status>>["files"][number]> }
+type Dirty = { all: boolean; paths: Set<string> }
+let kept: Kept | null = null
+const heard = new Set<Dirty>() // (from before a read starts: a save while git runs counts too)
+plugin.onChange((paths) => { for (const d of heard) { if (!paths) d.all = true; else for (const p of paths) d.paths.add(p) } })
+/** When git's own files last changed: a commit, a stage, a fetch, a merge or a new remote changes one. */
+const sigOf = (repo: Repo) => ["index", "HEAD", "logs/HEAD", "FETCH_HEAD", "MERGE_HEAD", "ORIG_HEAD", "config", "packed-refs"]
+  .map((f) => { try { return fs.statSync(path.join(repo.gitDir, f)).mtimeMs } catch { return 0 } }).join()
+/** The last read still holds: under 25 s old, git's files the same, every file edited since already shown as edited or new.
+ *  (Typing in a changed note asks git nothing: 4 processes and ~190 ms on 5,000 notes each time it saved.) */
+function still(k: Kept) {
+  if (k.dirty.all || Date.now() - k.at > 25_000 || sigOf(k.repo) !== k.sig) return false
+  for (const p of k.dirty.paths) {
+    const f = k.shown.get(p)
+    if (!f || f.conflict || !(f.untracked || (f.unstaged && f.y === "M")) || !fs.existsSync(plugin.vault.abs(p))) return false
+  }
+  return true
+}
+
 async function snapshot() {
   const cloud = cloudOf(plugin.vault.path)
   const s = settings()
@@ -105,10 +126,23 @@ async function snapshot() {
     auto: { interval: s.autoInterval, idle: s.autoIdle }, push: s.push,
   }
   if (!gitPath()) return { ...base, repo: null }
-  const git = gitHere()
-  const repo = await repoOf(git)
-  if (!repo) return { ...base, repo: null }
-  const [stat, last, names] = await Promise.all([status(git, repo), lastCommit(git), remotes(git)])
+  let k = kept && still(kept) ? kept : null
+  if (!k) {
+    if (kept) heard.delete(kept.dirty)
+    kept = null
+    const git = gitHere(), dirty: Dirty = { all: false, paths: new Set() }
+    heard.add(dirty)
+    try {
+      const repo = await repoOf(git)
+      if (!repo) { heard.delete(dirty); return { ...base, repo: null } }
+      const sig = sigOf(repo), at = Date.now()
+      const [stat, last, names] = await Promise.all([status(git, repo), lastCommit(git), remotes(git)])
+      const other = kept as Kept | null // (another read finished first)
+      if (other) heard.delete(other.dirty)
+      k = kept = { repo, stat, last, names, sig, at, dirty, shown: new Map(stat.files.map((f) => [f.path, f])) }
+    } catch (e) { heard.delete(dirty); throw e }
+  }
+  const { repo, stat, last, names } = k
   setConflicts(stat.files.filter((f) => f.conflict).map((f) => f.path))
   return {
     ...base,
