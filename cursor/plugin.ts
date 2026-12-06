@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
-import { type AgentStart, ago, codingAgent, truncate, cwds, type Entry, HOME, isoOf, parseJson, limitRows, limitWindow, type Live, notOnThisMachine, processes, projectName,
+import { type AgentStart, ago, codingAgent, truncate, cwds, type Entry, HOME, isoOf, limitRows, limitWindow, type Live, notOnThisMachine, processes, projectName,
   shellQuote, projectRoots, type Said, scanDays, sessionsOf, SqliteFile, Tally, terminalOf, type Tool, toolSummary } from "@vaultite/core/agents.ts"
 import { clampPct, CURSOR_USER_DIR as USER_DIR, cursorAccount, type CursorAccount, cursorModelName as modelName, cursorState as stateDb, forgetCursorAccount, isGrokBot,
   minutesBetween, NO_ACCOUNT, secOf as sec, stored, text } from "./account.ts"
@@ -11,6 +11,9 @@ import { localDate, Plugin, section } from "@vaultite/core/plugins.ts"
 import { sortBy } from "@vaultite/core/vault.ts"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any
+/** A JSON text (its bytes too) parsed, or null when it isn't JSON (the app's parseJson now wants a schema). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const parseJson = (v: unknown): any => { try { return JSON.parse(v instanceof Uint8Array ? Buffer.from(v).toString("utf8") : String(v)) } catch { return null } }
 
 export const plugin = new Plugin(import.meta.url)
 const GAP = 5 * 60_000 // requests further apart than this aren't one stretch of work

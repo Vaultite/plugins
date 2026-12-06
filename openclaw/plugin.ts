@@ -6,13 +6,16 @@ import net from "node:net"
 import path from "node:path"
 import { promisify } from "node:util"
 import zlib from "node:zlib"
-import { type AgentStart, ago, argvOf, codingAgent, truncate, expandHome, findBin, firstPrompts, HOME, isoOf, parseJson, type Live, notOnThisMachine, numberOf, processes, shellQuote,
+import { type AgentStart, ago, argvOf, codingAgent, truncate, expandHome, findBin, firstPrompts, HOME, isoOf, type Live, notOnThisMachine, numberOf, processes, shellQuote,
   buildCache, projectRoots, scanDays, SqliteFile, Tally, vauMcpServer } from "@vaultite/core/agents.ts"
 import { bullets, fmtMin, localDate, OpError, Plugin, section } from "@vaultite/core/plugins.ts"
 import { type Item, sortBy } from "@vaultite/core/vault.ts"
 import { conversation, injected, textOf } from "./transcript.ts"
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any
+/** A JSON text (its bytes too) parsed, or null when it isn't JSON (the app's parseJson now wants a schema). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const parseJson = (v: unknown): any => { try { return JSON.parse(v instanceof Uint8Array ? Buffer.from(v).toString("utf8") : String(v)) } catch { return null } }
 
 export const plugin = new Plugin(import.meta.url)
 const run = promisify(execFile)
