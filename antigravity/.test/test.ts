@@ -24,7 +24,10 @@ check("the account from agy's sign-in line", accountOf("I1125 server_oauth.go:22
 
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "vaultite-agy-test-"))
 const fake = path.join(home, "agy"), calls = path.join(home, "calls.txt"), answer = path.join(home, "usage.json")
-fs.writeFileSync(answer, JSON.stringify(USAGE))
+// (its windows as of now for the server, which reads the clock: one reset already past counts as nothing used)
+const live = structuredClone(USAGE)
+for (const g of live.command.data.groups) for (const b of g.buckets) b.reset_time = new Date(Date.parse(b.reset_time) + Date.now() - NOW).toISOString()
+fs.writeFileSync(answer, JSON.stringify(live))
 fs.writeFileSync(fake, `#!/bin/sh
 echo "$*" >> "${calls}"
 while [ $# -gt 0 ]; do [ "$1" = "--log-file" ] && echo "I1125 applyAuthResult: email=alice@example.com, authMethod=consumer" > "$2"; shift; done

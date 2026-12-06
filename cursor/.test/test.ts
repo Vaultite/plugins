@@ -12,8 +12,9 @@ const s = await inProcess(["cursor"], { env: { ...await cursorFixture(home), ...
 const { api, write } = s, seen = fake.seen
 try {
   const ide = "c0ffee00-1111-4222-8333-444455556666", cli = "5a5a5a5a-2222-4333-8444-555566667777"
-  let [c, u] = await api("GET", "cursor?days=30")
-  check("the account isn't read until the user allows it, chats are", c === 200 && !u.limits && seen.length === 0 && u.sessions.length === 2, [c, u?.limits, seen])
+  // (all days back: the made-up IDE chat is from 2026-09-28)
+  let [c, u] = await api("GET", "cursor?days=3650")
+  check("the account isn't read until the user allows it, chats are", c === 200 && !u.limits && seen.length === 0 && u.sessions.length === 2, [c, u?.limits, seen, u?.sessions?.map((x: { id: string; title: string }) => x.id + " " + x.title)])
   write(".vaultite/plugins/cursor/data.json", JSON.stringify({ account: true }))
   ;[c, u] = await api("GET", "cursor?days=30")
   check("the plan and its allowances from Cursor's dashboard", c === 200 && u.plan?.name === "Pro" && u.plan.monthly === 20 &&
