@@ -1,5 +1,5 @@
 // A throwaway Obsidian-style vault and server to try Obsidian plugins on: the corpus here, the plugins from a folder of
-// downloaded releases (OC_PLUGINS, default /tmp/oc100/dl) in .obsidian/plugins/, this plugin installed and on.
+// downloaded releases (OC_PLUGINS, default <tmp>/oc100/dl) in .obsidian/plugins/, this plugin installed and on.
 //   [OC_COMPAT=off|none] [OC_ISOLATE=1] node lab.mjs up <name> <port> [ids|top:N|all]   node lab.mjs down <name>   node lab.mjs sync <name>   node lab.mjs plugins <name> <ids>
 import { execFileSync, spawn } from "node:child_process"
 import fs from "node:fs"
@@ -9,10 +9,10 @@ import path from "node:path"
 const HERE = import.meta.dirname
 const PLUGIN = path.resolve(HERE, "..")
 // (a lab that's up keeps the app it was made with, unless VAULTITE_APP says otherwise)
-const recorded = (() => { try { return JSON.parse(fs.readFileSync(path.join("/tmp/oc-lab", process.argv[3] ?? "", "lab.json"), "utf8")).app } catch { return null } })()
+const recorded = (() => { try { return JSON.parse(fs.readFileSync(path.join(os.tmpdir(), "oc-lab", process.argv[3] ?? "", "lab.json"), "utf8")).app } catch { return null } })()
 const APP = path.resolve(process.env.VAULTITE_APP ?? (process.argv[2] !== "up" ? recorded : null) ?? path.join(PLUGIN, "..", "..", "vaultite"))
-const DL = process.env.OC_PLUGINS ?? "/tmp/oc100/dl"
-const ROOT = "/tmp/oc-lab"
+const DL = process.env.OC_PLUGINS ?? path.join(os.tmpdir(), "oc100", "dl")
+const ROOT = path.join(os.tmpdir(), "oc-lab")
 const ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("VAULTITE") || k === "VAULTITE_APP"))
 const [cmd, name, ...rest] = process.argv.slice(2)
 if (!cmd || !name) { console.error("node lab.mjs up|down|sync|plugins <name> ..."); process.exit(2) }

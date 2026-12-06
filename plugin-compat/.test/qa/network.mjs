@@ -5,13 +5,14 @@
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
+import os from "node:os"
 import { apiAt, qa, until, wait } from "../../../qa.mjs"
 
 const { args: [B0, mode = "", only = ""], browser, done } = await qa(import.meta.url)
 const B = B0.endsWith("/") ? B0 : `${B0}/`
 const api = apiAt(B)
 const phone = mode === "phone"
-const lab = fs.readdirSync("/tmp/oc-lab").map((n) => path.join("/tmp/oc-lab", n)).find((d) => { try { return JSON.parse(fs.readFileSync(path.join(d, "lab.json"), "utf8")).base === B } catch { return false } })
+const lab = fs.readdirSync(path.join(os.tmpdir(), "oc-lab")).map((n) => path.join(os.tmpdir(), "oc-lab", n)).find((d) => { try { return JSON.parse(fs.readFileSync(path.join(d, "lab.json"), "utf8")).base === B } catch { return false } })
 const info = lab && JSON.parse(fs.readFileSync(path.join(lab, "lab.json"), "utf8"))
 if (!info?.isolate) throw new Error(`${B} isn't an isolated lab (OC_ISOLATE=1 node lab.mjs up …): plugins here would reach this machine's own tools`)
 const home = path.join(lab, "home"), vault = info.vault, fakeLog = path.join(home, "fake-cli.log")
