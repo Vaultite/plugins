@@ -17,11 +17,14 @@ export function changed() {
   gen++
   for (const v of editors) v.dispatch({})
 }
+// (and the last of each, shown while it's asked again: a save doesn't blank every value to "…" and back)
+const last = new Map<string, Answer>()
 const ask = (path: string, q: string) => {
   const k = `${path}\0${q}`
   let a = answers.get(k)
   if (!a) {
     a = get<Answer>(`dataview/inline?q=${encodeURIComponent(q)}&path=${encodeURIComponent(path)}`).catch((e) => ({ error: String(e).replace(/^Error: /, "") }))
+      .then((x) => { last.delete(k); last.set(k, x); if (last.size > 500) last.delete(last.keys().next().value!); return x })
     answers.set(k, a)
   }
   return a
@@ -56,9 +59,10 @@ class Value extends WidgetType {
     const el = document.createElement("span")
     el.className = "cm-dv-inline"
     el.dataset.dvInline = this.q
-    el.textContent = "…"
     const js = this.q.startsWith("$=")
     if (js) { show(el, { error: "dataviewjs isn't run here" }); return el }
+    const was = last.get(`${this.path}\0${this.q.slice(1)}`)
+    if (was) show(el, was); else el.textContent = "…"
     void ask(this.path, this.q.slice(1)).then((a) => show(el, a))
     return el
   }
@@ -67,6 +71,7 @@ class Value extends WidgetType {
 
 function show(el: HTMLElement, a: Answer) {
   el.replaceChildren()
+  el.classList.remove("cm-dv-error")
   if ("error" in a) {
     el.textContent = `Dataview: ${a.error}`
     el.classList.add("cm-dv-error")
