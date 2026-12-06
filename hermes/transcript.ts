@@ -1,6 +1,9 @@
 // A Hermes session's conversation, from its rows in Hermes' messages table: what the user said, the model's answers
 // (Markdown) and each tool call with its result. System rows, reasoning and compression summaries are left out.
-import { truncate, type Entry, parseJson as json, type Said, type Tool, toolSummary } from "@vaultite/core/agents.ts"
+import { truncate, type Entry, type Said, type Tool, toolSummary } from "@vaultite/core/agents.ts"
+/** A JSON text (its bytes too) parsed, or null when it isn't JSON (the app's parseJson now wants a schema). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const json = (v: unknown): any => { try { return JSON.parse(v instanceof Uint8Array ? Buffer.from(v).toString("utf8") : String(v)) } catch { return null } }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any
 
