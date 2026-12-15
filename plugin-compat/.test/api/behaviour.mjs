@@ -642,6 +642,54 @@ const r29 = await run(async (o, app) => {
 })
 check("only the leaf in front is .mod-active, not one beside the note, until it's in front", r29.split.drawn && !r29.split.active && r29.inFront, r29)
 
+// loadData is data.json as on disk now: a plugin that writes it through the adapter reads that back (Operon checks the
+// two agree before it saves its settings; they didn't, issue 103).
+const r30 = await run(async (o, app) => {
+  const p = window.__probe.plugin, file = `${p.manifest.dir}/data.json`
+  await p.saveData({ n: 1 })
+  const saved = await p.loadData()
+  await app.vault.adapter.write(file, JSON.stringify({ n: 2 }))
+  const written = await p.loadData()
+  await p.saveData(null)
+  return { saved: saved?.n, written: written?.n }
+})
+check("loadData reads data.json as written since, through the adapter too", r30.saved === 1 && r30.written === 2, r30)
+
+// A tab group a plugin makes holds its own leaf in its element (Operon's lightbox: new WorkspaceTabs + createLeafInParent).
+const r31 = await run(async (o, app) => {
+  const tabs = new o.WorkspaceTabs(app.workspace)
+  document.body.append(tabs.containerEl)
+  const leaf = app.workspace.createLeafInParent(tabs, -1)
+  tabs.recomputeChildrenDimensions()
+  await leaf.setViewState({ type: "probe-frame" })
+  const held = { parent: leaf.parent === tabs, inside: tabs.containerEl.contains(leaf.containerEl) && leaf.containerEl.contains(leaf.view.containerEl), kids: tabs.children.length }
+  leaf.detach()
+  await new Promise((r) => setTimeout(r, 300))
+  const after = { kids: tabs.children.length, empty: !tabs.containerEl.childElementCount }
+  tabs.component.unload()
+  tabs.containerEl.remove()
+  return { isTabs: tabs instanceof o.WorkspaceParent, held, after }
+})
+check("a plugin's WorkspaceTabs holds the leaf it makes there, and lets it go", r31.isTabs && r31.held.parent && r31.held.inside && r31.held.kids === 1 && r31.after.kids === 0 && r31.after.empty, r31)
+
+// The modal frame is under plugins' styles: a plugin that places its own panel in a .modal wins (Operon's task editor
+// was pushed off the window's right edge, issue 103).
+const r32 = await page.evaluate(() => {
+  const s = document.createElement("style")
+  s.textContent = "@layer plugins { .probe-box > .modal.probe-panel { position: absolute; right: 0; width: 200px } }"
+  document.head.append(s)
+  const box = document.createElement("div")
+  box.className = "probe-box"
+  box.style.cssText = "position: fixed; inset: 0; display: flex; justify-content: center"
+  box.innerHTML = `<div class="modal probe-panel"></div>`
+  document.body.append(box)
+  const el = box.firstElementChild, cs = getComputedStyle(el), r = el.getBoundingClientRect()
+  const out = { position: cs.position, right: Math.round(r.right), win: document.documentElement.clientWidth }
+  box.remove(); s.remove()
+  return out
+})
+check("a plugin's own placing of a .modal beats the compat frame's", r32.position === "absolute" && r32.right === r32.win, r32)
+
 await run(async (o, app) => { for (const f of [...app.vault.getFiles()].filter((f) => f.path.startsWith("Api test/"))) await app.vault.delete(f) })
 // (other plugins' own errors, on load, aren't this script's)
 const mine = errs.filter((e) => !e.includes("obsidian-plugin:") && !e.includes("Request failed, status"))

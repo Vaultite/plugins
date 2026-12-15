@@ -398,6 +398,15 @@ export class WorkspaceSplit extends WorkspaceParent {
   ws: any; direction: string
   constructor(ws: any, direction = "vertical") { super(); this.ws = ws; this.direction = direction; this.el.className = "workspace-split" }
 }
+/** A tab group a plugin makes (`new WorkspaceTabs(workspace)`), its leaves floating in its element: Operon's lightbox. */
+export class WorkspaceTabs extends WorkspaceParent {
+  ws: any
+  currentTab = 0
+  component = new Component()
+  constructor(ws: any) { super(); this.ws = ws; this.el.className = "workspace-tabs"; this.component.load() }
+  selectTabIndex(i: number) { this.currentTab = Math.max(0, Math.min(i, this.children.length - 1)) }
+  recomputeChildrenDimensions() {}
+}
 /** The element holding the app's panes, marked as Obsidian's root split (plugins put toolbars there and aim styles at it). */
 export function rootEl(): HTMLElement | null {
   const el = document.querySelector<HTMLElement>("[data-group]")?.parentElement ?? null

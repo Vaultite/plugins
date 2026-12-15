@@ -6,6 +6,7 @@ import moment from "../lib/moment.js"
 import { absentStill, Component, miss, missedBy, watched } from "./core.ts"
 import { installDom } from "./dom.ts"
 import { App } from "./app.ts"
+import { raw } from "./vault.ts"
 import { moduleFor } from "./module.ts"
 import { scopeFor, SCOPE_NAMES } from "./require.ts"
 import { registerBasesView, type Registration } from "./bases.ts"
@@ -71,8 +72,7 @@ export class Plugin extends Component {
     return fn
   }
   registerEditorExtension(ext: any) {
-    // (the loader's id is its folder's name, which a manifest's id may not be)
-    const r = results.get(this.manifest.dir?.split("/").pop() ?? this.manifest.id)
+    const r = results.get(folderOf(this))
     if (r) r.editorExtensions = true
     this.register(editor.addEditorExtension(ext))
   }
@@ -104,10 +104,17 @@ export class Plugin extends Component {
   }
   onUserEnable() {}
   onExternalSettingsChange() {}
-  async loadData() { return datas.get(this.manifest.id) ?? null }
-  async saveData(d: unknown) { datas.set(this.manifest.id, d); await post(`plugin-compat/data/${this.manifest.id}`, { data: JSON.parse(JSON.stringify(d ?? null)) }) }
+  /** Its folder's data.json as on disk now, as Obsidian reads it (first, the copy fetched with its code): plugins write it themselves too. */
+  async loadData() {
+    const id = folderOf(this)
+    if (datas.has(id)) { const d = datas.get(id); datas.delete(id); return d ?? null }
+    try { return JSON.parse(await raw.text(`.obsidian/plugins/${id}/data.json`)) } catch { return null }
+  }
+  async saveData(d: unknown) { datas.delete(folderOf(this)); await post(`plugin-compat/data/${folderOf(this)}`, { data: JSON.parse(JSON.stringify(d ?? null)) }) }
 }
 const datas = new Map<string, unknown>()
+/** The loader's id: a plugin's folder's name, which its manifest's id may not be. */
+const folderOf = (p: Plugin) => p.manifest.dir?.split("/").pop() ?? p.manifest.id
 const owners = new WeakMap<object, string>()
 
 // --- loading

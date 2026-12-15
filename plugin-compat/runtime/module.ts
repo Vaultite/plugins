@@ -171,7 +171,7 @@ export function moduleFor(app: App) {
     MarkdownView: ws.MarkdownView, MarkdownPreviewView: ws.MarkdownPreviewView, MarkdownEditView: ws.MarkdownEditView, MarkdownRenderer: ws.MarkdownRenderer, MarkdownRenderChild: ws.MarkdownRenderChild,
     MarkdownPreviewRenderer: ws.MarkdownPreviewRenderer,
     WorkspaceSplit: (ws as any).WorkspaceSplit ?? class WorkspaceSplit {}, WorkspaceItem: (ws as any).WorkspaceItem ?? class WorkspaceItem {}, WorkspaceParent: (ws as any).WorkspaceParent ?? class WorkspaceParent {},
-    WorkspaceTabs: (ws as any).WorkspaceTabs ?? class WorkspaceTabs {}, WorkspaceRoot: (ws as any).WorkspaceRoot ?? class WorkspaceRoot {}, WorkspaceSidedock: (ws as any).WorkspaceSidedock ?? class WorkspaceSidedock {},
+    WorkspaceTabs: ws.WorkspaceTabs, WorkspaceRoot: (ws as any).WorkspaceRoot ?? class WorkspaceRoot {}, WorkspaceSidedock: (ws as any).WorkspaceSidedock ?? class WorkspaceSidedock {},
     WorkspaceMobileDrawer: (ws as any).WorkspaceMobileDrawer ?? class WorkspaceMobileDrawer {}, WorkspaceWindow: (ws as any).WorkspaceWindow ?? class WorkspaceWindow {},
     WorkspaceContainer: (ws as any).WorkspaceContainer ?? class WorkspaceContainer {}, WorkspaceRibbon: (ws as any).WorkspaceRibbon ?? class WorkspaceRibbon {}, WorkspaceFloating: (ws as any).WorkspaceFloating ?? class WorkspaceFloating {},
     Editor: editor.Editor, editorInfoField: editor.editorInfoField, editorViewField: editor.editorViewField, editorEditorField: editor.editorEditorField,

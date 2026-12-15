@@ -160,6 +160,8 @@ input[type="range"].slider { accent-color: var(--primary); width: 140px; }
 .checkbox-container.is-disabled, .is-disabled .checkbox-container { opacity: 0.5; cursor: default; }
 
 /* --- modals: the app's sheet; prompts (suggesters) its palette */
+/* (the frame in the app's components layer, under plugins' own styles, as Obsidian's are: Operon places its panels itself) */
+@layer components {
 .modal-container { position: fixed; inset: 0; z-index: var(--layer-modal); display: flex; align-items: center; justify-content: center; }
 .modal-bg { position: absolute; inset: 0; background: rgb(0 0 0 / 0.3); animation: oc-fade 150ms ease-out; }
 .modal, .prompt { position: relative; display: flex; flex-direction: column; width: var(--modal-width); max-width: var(--modal-max-width); max-height: var(--modal-height);
@@ -177,6 +179,8 @@ input[type="range"].slider { accent-color: var(--primary); width: 140px; }
 .modal-content :is(h1, h2, h3, h4) { font-weight: 600; margin: 14px 0 8px; }
 .modal-content :is(h1, h2) { font-size: 15px; } .modal-content :is(h3, h4) { font-size: 13px; }
 .modal-button-container { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 16px; }
+@media (max-width: 767px) { .modal { width: 100%; max-width: calc(100vw - 16px); max-height: calc(100dvh - 32px); padding: 18px 16px; font-size: 15px; } }
+}
 .modal.mod-settings { width: min(760px, calc(100vw - 32px)); height: 80vh; padding: 20px 24px; }
 .modal.mod-settings .modal-title { font-size: 17px; }
 .modal.prompt, .prompt { width: var(--prompt-width); max-width: var(--prompt-max-width); align-self: flex-start; margin-top: 12vh; padding: 0; max-height: 70vh;
@@ -190,7 +194,6 @@ input.prompt-input, .prompt-input-container input { width: 100%; height: 44px !i
 .prompt-instruction-command { font-weight: 600; margin-right: 4px; color: var(--foreground); }
 .prompt-instruction { white-space: nowrap; }
 @media (max-width: 767px) {
-  .modal { width: 100%; max-width: calc(100vw - 16px); max-height: calc(100dvh - 32px); padding: 18px 16px; font-size: 15px; }
   .modal.mod-settings { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; padding-top: max(18px, env(safe-area-inset-top)); }
   .modal.prompt, .prompt { margin-top: max(12px, env(safe-area-inset-top)); width: calc(100vw - 16px); }
   .prompt-instructions { display: none; }
