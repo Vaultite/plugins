@@ -8,7 +8,7 @@ import { DqlError, parseExpr, parseQuery } from "../dql.ts"
 import { evaluateInline, execute, type Context, type Result, type Row } from "../engine.ts"
 import { index, type Note } from "../pages.ts"
 import { markdown } from "../text.ts"
-import { DvDate, Duration, Link, dateIso, durationText, formatDate, fromInline, parseDuration, toText, type Value } from "../values.ts"
+import { DvDate, Duration, Link, dateIso, durationText, formatDate, fromInline, parseDate, parseDuration, toFull, toText, type Value } from "../values.ts"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "vault")
 let failed = 0, passed = 0
@@ -214,6 +214,16 @@ const throws = (f: () => unknown, re: RegExp) => { try { f(); return false } cat
   try { wide = execute(parseQuery(`TABLE big, big, big FLATTEN [map(split("x" * 9000, ""), (c) => [c, c, c, c, c])] AS big FLATTEN split("x" * 300, "") AS n`), { ...ctx(), bounded: { until: Date.now() + 5000 } }) } catch (e) { wide = `error: ${(e as Error).message}` }
   check("bounded: what a query shows in all is bounded too (a cell made cheaply is still written out whole)", /too much to show/.test(String(wide)), String(wide).slice(0, 80))
   check("bounded: an ordinary query runs as ever", b(`[[Dune]].rating`) === 9 && inline(`regextest("a+", "aa")`) === true)
+}
+
+// ---------- values whole, for Obsidian's plugins (plugin-compat's Dataview API)
+{
+  const long = Array.from({ length: 600 }, (_, i) => i)
+  check("toFull: nothing cut short", (toFull(long) as number[]).length === 600)
+  check("toFull: a moment by its time, a day by its date", JSON.stringify(toFull([new DvDate(Date.UTC(2026, 0, 2, 3), true), parseDate("2026-10-06")]))
+    === JSON.stringify([{ $: "date", t: Date.UTC(2026, 0, 2, 3) }, { $: "day", iso: "2026-10-06" }]), toFull([new DvDate(Date.UTC(2026, 0, 2, 3), true)]))
+  check("toFull: a duration by its parts, a link whole", JSON.stringify(toFull([new Duration({ days: 2, hours: 4 }), new Link("Books/Dune.md", "Dune", false, "^b1")]))
+    === JSON.stringify([{ $: "dur", parts: { days: 2, hours: 4 } }, { $: "link", path: "Books/Dune.md", display: "Dune", sub: "^b1", exists: true }]))
 }
 
 console.log(`${passed} passed, ${failed} failed`)

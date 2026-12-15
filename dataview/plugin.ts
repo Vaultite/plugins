@@ -7,7 +7,7 @@ import { DqlError, parseExpr, parseQuery, type Query } from "./dql.ts"
 import { type Context, evaluateInline, execute, type Result, type Row } from "./engine.ts"
 import { linkUp, page } from "./pages.ts"
 import { inlineText, markdown } from "./text.ts"
-import { DvDate, dateIso, toWire, type Wire } from "./values.ts"
+import { DvDate, dateIso, type Full, toFull, toWire, type Wire } from "./values.ts"
 
 export const plugin = new Plugin(import.meta.url)
 
@@ -176,6 +176,41 @@ plugin.route("GET", "dataview/inline", (req) => {
     if (e instanceof DqlError) return { error: e.message }
     throw e
   }
+})
+
+/** A page whole, for another app's Dataview API (plugin-compat's Obsidian Dataview): its fields, its file's (inlinks
+ *  left to the reader) and each list item once (tasks are among them, children by line), lines from the file's top. */
+function exported(e: Entry, row: Row) {
+  const at = e.bodyLine, body = e.body.split("\n")
+  const { lists, tasks: _tasks, inlinks: _inlinks, ...file } = row.file as Row
+  const starts: number[] = []
+  for (let i = 0, off = 0, all = e.text.split("\n"); i < all.length; i++) { starts.push(off); off += all[i].length + 1 }
+  const pos = (line: number, len: number) => ({ start: { line, col: 0, offset: starts[line] ?? 0 }, end: { line, col: len, offset: (starts[line] ?? 0) + len } })
+  // (a list runs on over blank, indented and item lines: an item after anything else starts another)
+  const listOf = new Map<number, number>()
+  let prev = -1
+  const items = ((lists ?? []) as Row[]).map((it) => {
+    const line = Number(it.line), parent = it.parent === null ? null : Number(it.parent)
+    const same = prev >= 0 && body.slice(prev + 1, line).every((l) => !l.trim() || /^[ \t]/.test(l))
+    listOf.set(line, parent !== null ? listOf.get(parent) ?? line : same ? listOf.get(prev) ?? line : line)
+    prev = line
+    const { children, parent: _p, line: _l, ...rest } = it
+    return { ...(toFull(rest) as { v: Record<string, Full> }).v, line: at + line, parent: parent === null ? null : at + parent, list: at + listOf.get(line)!,
+      children: (children as Row[]).map((c) => at + Number(c.line)), position: pos(at + line, String((it as { $raw?: string }).$raw ?? "").length), rel: line }
+  })
+  return { fields: Object.fromEntries(Object.entries(row).filter(([k]) => k !== "file").map(([k, v]) => [k, toFull(v)])), file: (toFull(file) as { v: Record<string, Full> }).v, items }
+}
+
+// Every page (or those at `paths`, one a line) whole, for Obsidian's plugins (plugin-compat): its Dataview API keeps them.
+plugin.route("GET", "dataview/pages", (req) => {
+  const ix = pages(), want = param(req.query.paths)?.split("\n")
+  const samples = ((plugin.vault as { samples?: () => string[] }).samples?.() ?? []).map((d) => `${d}/`)
+  const out = []
+  for (const rel of want ?? ix.byPath.keys()) {
+    const e = plugin.vault.entries.get(rel), row = ix.byPath.get(rel)
+    if (e && row && !samples.some((d) => rel.startsWith(d))) out.push(exported(e, row))
+  }
+  return { pages: out }
 })
 
 /** Queries over some notes alone (a shared folder's: the app's share plugin), named `scope`: their pages and links only,

@@ -269,6 +269,26 @@ class Plugins extends Events {
     const list = await get<Installed[]>("plugin-compat/plugins").catch(() => [] as Installed[])
     for (const p of list) { this.manifests[p.id] = { ...p.manifest, dir: `.obsidian/plugins/${p.id}` }; if (p.enabled) this.enabledPlugins.add(p.id) }
   }
+  /** The app's plugins standing in for Obsidian's, put where those would be, and what was there before. */
+  private standing = new Map<string, { plugin: Component & { manifest: Manifest }; manifest?: Manifest; enabled: boolean }>()
+  standsIn(id: string) { return this.standing.has(id) }
+  /** `plugin`, the app's standing in for Obsidian's `id`, found as that one (installed, on, loaded); null: gone again. */
+  standIn(id: string, plugin: (Component & { manifest: Manifest }) | null) {
+    const was = this.standing.get(id)
+    if (plugin && !was) {
+      this.standing.set(id, { plugin, manifest: this.manifests[id], enabled: this.enabledPlugins.has(id) })
+      this.plugins[id] = plugin
+      this.manifests[id] ??= plugin.manifest
+      this.enabledPlugins.add(id)
+    } else if (!plugin && was) {
+      this.standing.delete(id)
+      was.plugin.unload()
+      if (this.plugins[id] === was.plugin) delete this.plugins[id]
+      if (was.manifest) this.manifests[id] = was.manifest
+      else delete this.manifests[id]
+      if (!was.enabled) this.enabledPlugins.delete(id)
+    }
+  }
   getPlugin(id: string) { return this.plugins[id] ?? null }
   getPluginFolder() { return ".obsidian/plugins" }
   isEnabled() { return true }

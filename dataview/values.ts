@@ -366,3 +366,20 @@ export function toWire(v: Value, depth = 0): Wire {
   if (isItem(v)) return { $: "item", text: String(v.text), status: v.task ? String(v.status ?? " ") : null, path: String(v.path ?? ""), line: Number(v.line ?? 0) }
   return { $: "obj", v: Object.fromEntries(Object.entries(v as Record<string, Value>).slice(0, 50).map(([k, x]) => [k, toWire(x, depth + 1)])) }
 }
+
+// ---------- JSON for another app's Dataview API (plugin-compat's Obsidian Dataview): every value whole
+
+export type Full = null | number | string | boolean | Full[] | { $: "link"; path: string; display?: string; embed?: boolean; sub?: string; exists: boolean }
+  | { $: "date"; t: number } | { $: "day"; iso: string } | { $: "dur"; parts: Partial<Record<Unit, number>> } | { $: "obj"; v: Record<string, Full> }
+
+/** A value as toWire gives it, but nothing cut short: a moment by its time, a day by its date, a duration by its parts. */
+export function toFull(v: Value): Full {
+  if (v === null || v === undefined || typeof v === "function") return null
+  if (typeof v === "number") return Number.isFinite(v) ? v : null
+  if (typeof v === "string" || typeof v === "boolean") return v
+  if (v instanceof Link) return { $: "link", path: v.path, ...(v.display ? { display: v.display } : {}), ...(v.embed ? { embed: true } : {}), ...(v.subpath ? { sub: v.subpath } : {}), exists: v.exists }
+  if (v instanceof DvDate) return v.time ? { $: "date", t: v.t } : { $: "day", iso: dateIso(v) }
+  if (v instanceof Duration) return { $: "dur", parts: { ...v.parts } }
+  if (Array.isArray(v)) return v.map(toFull)
+  return { $: "obj", v: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, toFull(x)])) }
+}

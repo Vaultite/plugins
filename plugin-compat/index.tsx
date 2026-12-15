@@ -295,6 +295,20 @@ const wake = () => awake ??= (async () => {
   await pictured
   syncProperties(app)
 })()
+// The app's plugins standing in for Obsidian's that those plugins call into, by Obsidian's id: while one is on, Obsidian's
+// plugins find it where they'd find the original (Vaultite's Dataview, with Obsidian's Dataview API: runtime/dataview.ts).
+const STAND_INS: Record<string, () => Promise<(app: ReturnType<typeof appOf>) => Component & { manifest: Manifest }>> = {
+  dataview: async () => { const { DataviewPlugin } = await import("./runtime/dataview.ts"); return (app) => new DataviewPlugin(app) },
+}
+const standsInNow = (id: string) => standingIn("obsidian", id).some((p) => p.id === id)
+async function standIns() {
+  const plugins = appOf().plugins
+  for (const [id, make] of Object.entries(STAND_INS)) {
+    const on = standsInNow(id)
+    if (on !== plugins.standsIn(id)) plugins.standIn(id, on ? (await make())(appOf()) : null)
+  }
+}
+
 async function sync() {
   if (!awake && !list.some((p) => p.enabled)) { rehost(); return }
   const waking = !awake
@@ -303,6 +317,7 @@ async function sync() {
   loading++
   try {
     await pictured
+    await standIns()
     const runs = (p: Installed) => p.enabled && p.allowed && !standingIn("obsidian", p.id).length
     for (const p of list) if (runs(p) && !loaded.has(p.id) && !results.has(p.id) && !(p.manifest.isDesktopOnly && Platform.isPhone)) prefetch(p.id, p.hash)
     for (const p of list) {
@@ -447,6 +462,7 @@ function Runtime({ seen }: { seen: unknown }) {
       layout()
       removeEventListener("resize", resize)
       for (const id of [...loaded.keys()]) unloadPlugin(id)
+      for (const id of Object.keys(STAND_INS)) app.plugins.standIn(id, null)
       hostPlugins(HOST, null)
     }
   }, [])
@@ -541,7 +557,7 @@ const menuItems = (m: Menu): FileMenuItem[] =>
 
 export default definePlugin({
   fileFormat,
-  background: ({ store }) => <Runtime seen={(store as { obsidianCompat?: string }).obsidianCompat} />,
+  background: ({ store }) => <Runtime seen={`${(store as { obsidianCompat?: string }).obsidianCompat}|${Object.keys(STAND_INS).filter(standsInNow)}`} />,
   noteTop: { anchors: { render: (f) => <NoteAnchors path={f.path} /> } },
   fileBar: { actions: { render: (f) => <NoteActions path={f.path} /> } },
   ambient: { status: { title: "Obsidian plugins' status bar", render: () => <LooseStatus /> } },

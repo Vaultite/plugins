@@ -231,8 +231,10 @@ export function unloadPlugin(id: string) {
   if (!p) return
   try { p.unload() } catch (e) { console.error(e) }
   loaded.delete(id)
-  delete appOf().plugins.plugins[id]
-  appOf().plugins.enabledPlugins.delete(id)
+  // (the app's plugin standing in for it stays where it is)
+  const plugins = appOf().plugins
+  if (plugins.plugins[id] === p) delete plugins.plugins[id]
+  if (!plugins.standsIn(id)) plugins.enabledPlugins.delete(id)
   document.querySelectorAll(`style[data-obsidian-plugin="${CSS.escape(id)}"]`).forEach((s) => s.remove())
   tell()
 }
