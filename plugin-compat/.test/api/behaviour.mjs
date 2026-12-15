@@ -624,6 +624,24 @@ const r22 = await page.evaluate(() => {
 })
 check("the app container is the window's height; a plugin's popover styles win", r22.app === r22.win && r22.padding === "0px" && r22.max === "none", r22)
 
+// Only the leaf in front is .mod-active: a plugin's view in a split beside the note isn't while the note is (LearnKit
+// puts its modals in that leaf: one in a panel hid them, issue 107).
+const r29 = await run(async (o, app) => {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), host = (l) => l.view.containerEl.closest(".plugin-compat-leaf")
+  await app.workspace.openLinkText("Api test/B.md", "", false)
+  await sleep(1200)
+  const beside = app.workspace.getLeaf("split")
+  await beside.setViewState({ type: "probe-frame" })
+  await sleep(1200)
+  const split = { drawn: !!host(beside), active: !!host(beside)?.classList.contains("mod-active"), note: app.workspace.getActiveFile()?.path }
+  await app.workspace.revealLeaf(beside)
+  await sleep(1200)
+  const inFront = !!host(beside)?.classList.contains("mod-active")
+  beside.detach()
+  return { split, inFront }
+})
+check("only the leaf in front is .mod-active, not one beside the note, until it's in front", r29.split.drawn && !r29.split.active && r29.inFront, r29)
+
 await run(async (o, app) => { for (const f of [...app.vault.getFiles()].filter((f) => f.path.startsWith("Api test/"))) await app.vault.delete(f) })
 // (other plugins' own errors, on load, aren't this script's)
 const mine = errs.filter((e) => !e.includes("obsidian-plugin:") && !e.includes("Request failed, status"))

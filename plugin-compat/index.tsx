@@ -96,10 +96,14 @@ function LeafHost({ leaf }: { leaf: WorkspaceLeaf }) {
     // the browser's only where one types, as the app's; a finger's hold, the app's own event, is left as the view left it)
     const own = (e: MouseEvent) => { e.stopPropagation(); if (e.isTrusted && !(e.target as Element).closest?.(TYPING)) e.preventDefault() }
     el.addEventListener("contextmenu", own)
+    // (mod-active only while it's the leaf in front, as in Obsidian: LearnKit puts its modals in that leaf, a panel's hid them)
+    const ws = appOf().workspace, active = () => el.classList.toggle("mod-active", ws.activeLeaf === leaf)
+    active()
+    const front = ws.on("active-leaf-change", active)
     // (still open, out of sight: parked in the page, as a hidden tab's view is in Obsidian)
-    return () => { el.removeEventListener("contextmenu", own); ro.disconnect(); if (leaf.opened && leaf.view === view) moveInto(parking(), view.containerEl); else view.containerEl.remove() }
+    return () => { ws.offref(front); el.removeEventListener("contextmenu", own); ro.disconnect(); if (leaf.opened && leaf.view === view) moveInto(parking(), view.containerEl); else view.containerEl.remove() }
   }, [leaf, leaf.view])
-  return <div ref={ref} className="plugin-compat-leaf workspace-leaf mod-active" data-type={leaf.view.getViewType()} />
+  return <div ref={ref} className="plugin-compat-leaf workspace-leaf" data-type={leaf.view.getViewType()} />
 }
 
 /** A tab showing a plugin's view (view:obsidian-<type>/<file>): the leaf there, or one made for it. */
