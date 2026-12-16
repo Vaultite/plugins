@@ -1,7 +1,33 @@
 {
   "format": 1,
-  "generated": "2026-11-25T16:57:04.128Z",
+  "generated": "2026-12-16T23:43:10.780Z",
   "plugins": [
+    {
+      "id": "quill",
+      "name": "Quill",
+      "description": "Posts with a title and a body on a timeline, like a personal Tumblr. Each post is its own Markdown file.",
+      "author": "mutsuenka",
+      "repo": "mutsuenka/quillv",
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "stars": 0,
+      "released": "2026-12-11T01:26:56Z",
+      "created": "2026-12-11T01:13:15Z",
+      "pushed": "2026-12-11T01:28:24Z",
+      "issues": {
+        "open": 0,
+        "closed": 0
+      },
+      "topics": [
+        "vaultite-plugin"
+      ],
+      "disclosures": {},
+      "readme": "Posts with a title and a body on a timeline, like a personal Tumblr, for Vaultite.",
+      "score": 40,
+      "icon": "feather",
+      "tint": "purple",
+      "category": "writing"
+    },
     {
       "id": "today",
       "name": "Today",
@@ -14,7 +40,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -41,7 +67,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -73,7 +99,7 @@
       "stars": 0,
       "released": "2026-11-06T21:30:39Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -105,7 +131,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -137,7 +163,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -174,7 +200,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -206,7 +232,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -233,7 +259,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -264,7 +290,7 @@
       "stars": 0,
       "released": "2026-11-19T04:04:02Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -303,7 +329,7 @@
       "stars": 0,
       "released": "2026-11-19T04:04:02Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -336,7 +362,7 @@
       "stars": 0,
       "released": "2026-10-16T23:29:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -362,7 +388,7 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -393,7 +419,7 @@
       "stars": 0,
       "released": "2026-11-14T06:56:29Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -427,7 +453,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -456,7 +482,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -485,7 +511,7 @@
       "stars": 0,
       "released": "2026-10-10T04:23:51Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -515,7 +541,7 @@
       "stars": 0,
       "released": "2026-11-19T04:25:10Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -546,7 +572,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -575,7 +601,7 @@
       "stars": 0,
       "released": "2026-11-18T20:18:50Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -604,7 +630,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -636,7 +662,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -663,7 +689,7 @@
       "stars": 0,
       "released": "2026-10-16T22:48:32Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -695,7 +721,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -727,7 +753,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -756,7 +782,7 @@
       "stars": 0,
       "released": "2026-10-20T20:46:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -783,7 +809,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -815,7 +841,7 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -852,7 +878,7 @@
       "stars": 0,
       "released": "2026-10-17T05:13:58Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -885,7 +911,7 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -916,7 +942,7 @@
       "stars": 0,
       "released": "2026-10-16T23:29:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -945,7 +971,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -976,7 +1002,7 @@
       "stars": 0,
       "released": "2026-11-06T08:02:18Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -1008,7 +1034,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -1040,7 +1066,7 @@
       "stars": 0,
       "released": "2026-10-19T05:08:18Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -1066,7 +1092,7 @@
       "stars": 0,
       "released": "2026-11-04T00:02:23Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -1096,7 +1122,7 @@
       "stars": 0,
       "released": "2026-11-25T16:57:00Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-11-25T16:57:03Z",
+      "pushed": "2026-12-16T23:42:34Z",
       "issues": {
         "open": 0,
         "closed": 0
@@ -1113,6 +1139,32 @@
       "icon": "orbit",
       "tint": "blue",
       "category": "ai-apps"
+    },
+    {
+      "id": "chirp",
+      "name": "Chirp",
+      "description": "Short thoughts on a timeline, like a personal social media. Each chirp is a timed line in that day's daily note.",
+      "author": "mutsuenka",
+      "repo": "mutsuenka/vaultite-chirp",
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "stars": 0,
+      "released": "2026-12-04T04:20:32Z",
+      "created": "2026-12-04T04:21:35Z",
+      "pushed": "2026-12-09T03:12:48Z",
+      "issues": {
+        "open": 0,
+        "closed": 0
+      },
+      "topics": [
+        "vaultite-plugin"
+      ],
+      "disclosures": {},
+      "readme": "Short thoughts on a timeline, like a personal social media, for Vaultite.",
+      "score": 40,
+      "icon": "bird",
+      "tint": "blue",
+      "category": "writing"
     }
   ],
   "bundles": [
@@ -1122,10 +1174,10 @@
       "author": "Vaultite",
       "repo": "Vaultite/plugins",
       "dir": "bundles/agents",
-      "commit": "90a594014a2721df0045b052d97acde6a6fa5809",
-      "address": "Vaultite/plugins/bundles/agents@90a594014a2721df0045b052d97acde6a6fa5809",
+      "commit": "fdafc4a4785010390730ba986e701b46dd763c31",
+      "address": "Vaultite/plugins/bundles/agents@fdafc4a4785010390730ba986e701b46dd763c31",
       "stars": 0,
-      "updated": "2026-11-12T08:01:47Z",
+      "updated": "2026-12-06T04:30:11Z",
       "topics": [
         "vaultite-plugin"
       ],
@@ -1225,10 +1277,10 @@
       "author": "Vaultite",
       "repo": "Vaultite/plugins",
       "dir": "bundles/life-os",
-      "commit": "90a594014a2721df0045b052d97acde6a6fa5809",
-      "address": "Vaultite/plugins/bundles/life-os@90a594014a2721df0045b052d97acde6a6fa5809",
+      "commit": "fdafc4a4785010390730ba986e701b46dd763c31",
+      "address": "Vaultite/plugins/bundles/life-os@fdafc4a4785010390730ba986e701b46dd763c31",
       "stars": 0,
-      "updated": "2026-11-12T08:01:47Z",
+      "updated": "2026-12-06T04:30:11Z",
       "topics": [
         "vaultite-plugin"
       ],
@@ -1318,10 +1370,10 @@
       "author": "Vaultite",
       "repo": "Vaultite/plugins",
       "dir": "bundles/tab-rail",
-      "commit": "90a594014a2721df0045b052d97acde6a6fa5809",
-      "address": "Vaultite/plugins/bundles/tab-rail@90a594014a2721df0045b052d97acde6a6fa5809",
+      "commit": "fdafc4a4785010390730ba986e701b46dd763c31",
+      "address": "Vaultite/plugins/bundles/tab-rail@fdafc4a4785010390730ba986e701b46dd763c31",
       "stars": 0,
-      "updated": "2026-11-12T08:01:47Z",
+      "updated": "2026-12-06T04:30:11Z",
       "topics": [
         "vaultite-plugin"
       ],
