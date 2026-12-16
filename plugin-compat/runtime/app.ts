@@ -280,6 +280,7 @@ class Plugins extends Events {
       this.plugins[id] = plugin
       this.manifests[id] ??= plugin.manifest
       this.enabledPlugins.add(id)
+      plugin.load()
     } else if (!plugin && was) {
       this.standing.delete(id)
       was.plugin.unload()

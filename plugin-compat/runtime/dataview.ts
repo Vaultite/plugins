@@ -502,7 +502,7 @@ export class DataviewApi {
   version = { current: VERSION, compare: (op: string, other: string) => compare(op, VERSION, other) }
   io = {
     load: async (path: any, origin?: string) => { const f = this.app.vault.getFileByPath(this.io.normalize(path, origin)); return f ? this.app.vault.cachedRead(f) : undefined },
-    csv: async (_path: any, _origin?: string) => undefined,
+    csv: async (_path: any, _origin?: string): Promise<never> => { throw new Error("Dataview here doesn't read CSV files: io.csv isn't available") },
     normalize: (path: any, origin?: string) => { const p = path instanceof Link ? path.path : String(path); return this.app.metadataCache.getFirstLinkpathDest(p, origin ?? "")?.path ?? p },
   }
   constructor(app: App) { this.app = app }
@@ -581,12 +581,17 @@ export class DataviewPlugin extends Component {
   constructor(app: App) {
     super()
     this.app = app; this._api = new DataviewApi(app)
+  }
+  /** Loaded once it's in app.plugins, as Obsidian loads a plugin: api-ready, as Dataview says it, to those listening
+   *  (Kanban draws its boards again). */
+  onload() {
+    const app = this.app, v = app.vault, m = app.metadataCache
     theApp = app
-    const v = app.vault, m = app.metadataCache
     this.refs = [m.on("changed", (f: any) => later("update", f)), v.on("create", (f: any) => later("update", f, undefined, true)),
       v.on("delete", (f: any) => later("delete", f, undefined, true)), v.on("rename", (f: any, old: string) => later("rename", f, old, true))]
     Object.defineProperty(window, "DataviewAPI", { configurable: true, get: () => this.api })
-    this._loaded = true
+    // (only when one listens: the api's first touch reads every page)
+    if (m._ev["dataview:api-ready"]?.length) m.trigger("dataview:api-ready", this.api)
   }
   get api() { void start(); return this._api }
   get index() { void start(); return index }

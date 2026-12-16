@@ -29,6 +29,7 @@ module.exports = class extends Plugin {
     if (p.plugins.dataview?.index?.initialized) { probe.ready = true; count() }
     else this.registerEvent(this.app.metadataCache.on("dataview:index-ready", () => { probe.ready = true; count() }))
     this.registerEvent(this.app.metadataCache.on("dataview:metadata-change", (type, f) => probe.changes.push(type + " " + f.path)))
+    this.registerEvent(this.app.metadataCache.on("dataview:api-ready", (api) => { probe.apiReady = (probe.apiReady ?? 0) + (api === p.plugins.dataview?.api ? 1 : 100) }))
   }
 }`)
 let list = []
@@ -58,6 +59,7 @@ const got = await page.evaluate(async (d) => {
     owner: lh.owner, due: brief.due?.toISODate?.(), line: brief.line, parent: brief.children.map((c) => c.text), link: brief.link.path, status: lh.status,
     table: table.successful && table.value.headers.join(","), rows: table.successful && table.value.values.map((r) => r[1]),
     md: md.successful && md.value, luxon: typeof api.luxon.DateTime.now().toISODate(),
+    csv: await api.io.csv(L).then(() => "no error", (e) => String(e.message)),
   }
 }, D)
 check("getPlugin, plugins.dataview and window.DataviewAPI are the same", got.same)
@@ -72,6 +74,7 @@ check("a task's link is its note", got.link === `${D}/Projects/Lantern.md`, got.
 check("query(): a table", got.table === "File,status" && JSON.stringify(got.rows) === JSON.stringify(["done", "active"]), got)
 check("queryMarkdown(): Harbour", typeof got.md === "string" && got.md.includes("Harbour") && !got.md.includes("Lantern"), got.md)
 check("api.luxon is luxon", got.luxon === "string")
+check("io.csv, which it can't read, throws", /CSV/.test(got.csv), got.csv)
 
 // A note changed: the pages follow, metadata-change says so.
 const rev = await page.evaluate(() => window.app.plugins.plugins.dataview.index.revision)
@@ -87,6 +90,7 @@ vau("plugin", "off", "dataview")
 check("off: gone from app.plugins", await until(() => page.evaluate(() => !window.app.plugins.plugins.dataview && !window.app.plugins.enabledPlugins.has("dataview") && !("DataviewAPI" in window)), 15000))
 vau("plugin", "on", "dataview")
 check("on again: back", await until(() => page.evaluate(() => !!window.app.plugins.plugins.dataview?.api), 15000))
+check("on again: api-ready, with its api", await until(async () => (await probe()).apiReady === 1, 15000), (await probe()).apiReady)
 
 fs.rmSync(file(D), { recursive: true, force: true })
 await done()
