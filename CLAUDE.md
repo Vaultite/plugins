@@ -13,8 +13,8 @@ plugin (`vau docs vault-plugins`, the app's `plugins/CLAUDE.md`). The app's chec
 - Types against the app: `ln -s ../vaultite/node_modules node_modules` once, then `npm run typecheck`.
 - Check one: `node ../vaultite/tools/check_plugins.ts --plugin <id> --installable`. A release is a tag
   `<id>/v<version>` matching its manifest's `version`.
-- After tagging a release or changing a bundle (and pushing), rebuild the directory, or Browse won't show it until
-  `index.yml`'s daily run:
+- A pushed release tag rebuilds the directory (`index.yml`, also daily). After changing a bundle (and pushing),
+  rebuild it by hand, or Browse won't show it until the daily run:
   `GITHUB_TOKEN=$(gh auth token) node ../vaultite/tools/plugin-index.ts --listed directory/listed.json --blocked
   directory/blocked.json --out directory/index.json`, commit and push.
 - Every plugin here shows in the app's Get plugins (and every bundle in its Browse): public ones only. One person's
