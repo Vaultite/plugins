@@ -642,6 +642,24 @@ const r29 = await run(async (o, app) => {
 })
 check("only the leaf in front is .mod-active, not one beside the note, until it's in front", r29.split.drawn && !r29.split.active && r29.inFront, r29)
 
+// A note's leaf a plugin's view takes with no file of its own (LearnKit's widget: getLeaf(false), then setViewState) is
+// that view's from then on: back in the note, the note is the active leaf and the MarkdownView in front (issue 107).
+const r33 = await run(async (o, app) => {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), ws = app.workspace
+  await ws.openLinkText("Api test/B.md", "", false)
+  await sleep(1200)
+  const taken = ws.getLeaf(false)
+  await taken.setViewState({ type: "probe-frame", active: true })
+  await sleep(1200)
+  await ws.openLinkText("Api test/B.md", "", false)
+  await sleep(1200)
+  const back = { active: ws.activeLeaf.view.getViewType(), md: ws.getActiveViewOfType(o.MarkdownView)?.file?.path ?? null, taken: taken.view.getViewType() }
+  taken.detach()
+  return back
+})
+check("a note's leaf a plugin's view took: back in the note, it's the active leaf and its MarkdownView",
+  r33.active === "markdown" && r33.md === "Api test/B.md" && r33.taken === "probe-frame", r33)
+
 // loadData is data.json as on disk now: a plugin that writes it through the adapter reads that back (Operon checks the
 // two agree before it saves its settings; they didn't, issue 103).
 const r30 = await run(async (o, app) => {

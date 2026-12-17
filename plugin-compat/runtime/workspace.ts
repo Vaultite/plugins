@@ -261,7 +261,11 @@ export class WorkspaceLeaf extends Events {
       this.view = make(this)
     }
     if (s.pinned !== undefined) this.pinned = s.pinned
-    if (this.side === "main") this.arg = typeof s.state?.file === "string" ? s.state.file : ""
+    if (this.side === "main") {
+      const arg = typeof s.state?.file === "string" ? s.state.file : ""
+      if (arg !== this.arg) ws.releaseNote(this)
+      this.arg = arg
+    }
     // (as Obsidian: the view opens, then always takes its state, {} for none: a file view loads its file)
     await this.opening()
     try { await this.view.setState?.(s.state ?? {}, { history: false }) } catch (e) { console.error(e) }
@@ -576,8 +580,9 @@ export class Workspace extends Events {
 
   getActiveFile() { const p = currentFile(); return p ? this.vault.getFileByPath(p) : null }
   getActiveViewOfType(type: any) {
-    // (a note's editor wherever it is, a sheet's too: what commands mean by the note in front)
-    if (type === MarkdownView || type?.prototype instanceof MarkdownView || MarkdownView.prototype instanceof type) {
+    // (a note's editor wherever it is, a sheet's too: what commands mean by the note in front; plugins' classes are
+    // es5() proxies, the same by their prototype)
+    if (type?.prototype === MarkdownView.prototype || type?.prototype instanceof MarkdownView || MarkdownView.prototype instanceof type) {
       const md = this.markdownLeaf()
       if (md && md.view instanceof type) return md.view
     }
@@ -750,6 +755,9 @@ export class Workspace extends Events {
     return l
   }
   isNoteLeaf(l: WorkspaceLeaf) { return this.notes.get(l.arg) === l }
+  /** A note's leaf a plugin's view takes for something else (LearnKit's widget in getLeaf(false)): the note gets
+   *  a leaf of its own again, so it's the active leaf when its tab is in front. */
+  releaseNote(l: WorkspaceLeaf) { if (this.isNoteLeaf(l)) this.notes.delete(l.arg) }
   /** The view type plugins give the note at `path` opened in its leaf ("markdown" when none takes it). */
   viewTypeFor(path: string) {
     const l = this.noteLeaf(path)
