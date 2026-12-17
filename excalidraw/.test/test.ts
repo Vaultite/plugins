@@ -35,8 +35,8 @@ try {
   check("draw: an action that doesn't fit is refused, and none is made", bad === 400 && /action 2 \(move\): no element "nope"/.test(why?.error) && s.read(P) === before, [bad, why])
   const [, shown] = await s.api("GET", `render?path=${encodeURIComponent(P)}`)
   check("excalidraw: a drawing reads as its items, arrows as a -> b", String(shown).includes('login rectangle "Log in" at 0,0') && String(shown).includes('go arrow login "Log in" -> home "Home"'), shown)
-  const [no] = await s.api("POST", "ops/companion.comment", { path: P, text: "Hi", find: "login" })
-  check("companion: a drawing has no margin for comments", no === 400)
+  const [no] = await s.api("POST", "ops/comments.add", { path: P, text: "Hi", find: "login" })
+  check("comments: a drawing has no margin for comments", no === 400)
 } finally {
   s.stop()
 }
