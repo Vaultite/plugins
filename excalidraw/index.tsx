@@ -24,7 +24,7 @@ async function newDrawing(folder = whereNew()) {
   return f.path
 }
 
-const box = (node: ReactNode) => <Suspense fallback={<div className="absolute inset-0" aria-busy />}>{node}</Suspense>
+const box = (node: ReactNode) => <Suspense fallback={<div className="absolute inset-0 grid place-items-center text-[13px] text-muted-foreground" aria-busy>Loading drawing…</div>}>{node}</Suspense>
 
 const format = (exts: string[], codec: Codec, json: boolean): FileFormat => ({
   exts, icon: PenTool, tint: "var(--purple)", json, layout: "pane",

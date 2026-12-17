@@ -1,6 +1,6 @@
 // A drawing drawn by Excalidraw (its own chunk). The file's text is the only state: changes are written back (codec.ts)
 // and text changed under it (an AI, another device) goes into the scene. `Preview` is a still SVG for embeds.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { CaptureUpdateAction, Excalidraw, exportToSvg, restoreElements, serializeAsJSON } from "@excalidraw/excalidraw"
 import type { AppState, BinaryFiles, Collaborator, ExcalidrawImperativeAPI, ExcalidrawInitialDataState, SocketId } from "@excalidraw/excalidraw/types"
 import "@excalidraw/excalidraw/index.css"
@@ -49,13 +49,13 @@ export default function Drawing({ store, path, text, editable, onChange, place, 
   // written; a `text` that differs from it came from elsewhere.
   const last = useRef(text)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const [initial] = useState<ExcalidrawInitialDataState>(() => ({ ...parse(codec, text), scrollToContent: true }))
+  const [initial] = useState(() => ({ ...parse(codec, text), scrollToContent: true } satisfies ExcalidrawInitialDataState))
   const [ready, setReady] = useState<ExcalidrawImperativeAPI | null>(null)
   // (its scene loads after the API is there: others read it from then on)
   const [loaded, setLoaded] = useState(false)
 
   // Obsidian's images, once Excalidraw is there (and again when the file names others).
-  const embedded = useMemo(() => { try { return JSON.stringify(parse(codec, text).embedded ?? {}) } catch { return "{}" } }, [codec, text])
+  const [embedded, setEmbedded] = useState(() => JSON.stringify(initial.embedded ?? {}))
   useEffect(() => {
     const want = JSON.parse(embedded) as Record<string, string>
     if (!ready || !Object.keys(want).length) return
@@ -73,6 +73,7 @@ export default function Drawing({ store, path, text, editable, onChange, place, 
     if (text === last.current || !api.current) return
     let scene: Scene, base: Scene
     try { scene = parse(codec, text) } catch { return } // half-written by hand: wait for the next change
+    setEmbedded(JSON.stringify(scene.embedded ?? {}))
     try { base = parse(codec, last.current) } catch { base = { elements: [], appState: {}, files: {}, embedded: {} } }
     last.current = text
     const files = Object.values(scene.files)
@@ -84,7 +85,7 @@ export default function Drawing({ store, path, text, editable, onChange, place, 
     api.current.updateScene({ elements: restoreElements(m.elements as unknown as Elements, local), captureUpdate: CaptureUpdateAction.NEVER,
       ...(bg ? { appState: { viewBackgroundColor: bg } } : {}) })
     if (m.theirs.length) fire(m.theirs)
-  }, [text])
+  }, [text, ready])
 
   // On the canvases others reach (registerCanvas): its items, the user's pointer, others drawn as its collaborators.
   // (registered as a layout effect: it goes before Excalidraw does, while its scene can still be read)
