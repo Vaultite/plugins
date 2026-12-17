@@ -5,7 +5,7 @@ on:
   schedule: [{ cron: "17 6 * * *" }]
   workflow_dispatch:
   push: { branches: [main], paths: [directory/listed.json, directory/blocked.json], tags: ["*/v*"] }
-permissions: { contents: write }
+permissions: { contents: write, issues: write }
 concurrency: { group: index, cancel-in-progress: false }
 jobs:
   index:
@@ -26,3 +26,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add directory/index.json
           git diff --cached --quiet || { git commit -m "Index $(date -u +%F)" && git push; }
+      # (one open issue while it fails, closed by the next green run: runs share the concurrency group, so no duplicates)
+      - if: ${{ always() }}
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", STATUS: "${{ job.status }}",
+          RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          title="Index workflow failing"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ "$STATUS" = failure ]; then
+            if [ -n "$open" ]; then gh issue comment "$open" --body "Failed again: $RUN"
+            else gh issue create --title "$title" --body "The plugin directory's daily index failed: $RUN. Until a run is green, new releases don't reach Browse."; fi
+          elif [ "$STATUS" = success ] && [ -n "$open" ]; then gh issue close "$open" --comment "Green again: $RUN"; fi
