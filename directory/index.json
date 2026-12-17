@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-17T00:33:28.185Z",
+  "generated": "2026-12-17T01:10:02.094Z",
   "plugins": [
     {
       "id": "quill",
@@ -66,9 +66,9 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -76,7 +76,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "sun",
       "tint": "orange",
       "category": "life"
@@ -93,9 +93,9 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -103,7 +103,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "templater-obsidian"
@@ -125,9 +125,9 @@
       "stars": 0,
       "released": "2026-11-06T21:30:39Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -135,7 +135,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-tasks-plugin"
@@ -157,9 +157,9 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -167,7 +167,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-style-settings"
@@ -189,9 +189,9 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -204,7 +204,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "remotely-save"
@@ -226,9 +226,9 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -236,7 +236,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "quickadd"
@@ -258,9 +258,9 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -268,7 +268,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "folder-git-2",
       "tint": "green",
       "category": "life"
@@ -285,9 +285,9 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -300,7 +300,7 @@
         ]
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "mic-vocal",
       "category": "life"
     },
@@ -311,14 +311,14 @@
       "author": "Vaultite",
       "repo": "Vaultite/plugins",
       "dir": "plugin-compat",
-      "version": "1.3.3",
-      "tag": "plugin-compat/v1.3.3",
+      "version": "1.4.0",
+      "tag": "plugin-compat/v1.4.0",
       "stars": 0,
-      "released": "2026-11-19T04:04:02Z",
+      "released": "2026-12-17T00:34:06Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -333,7 +333,7 @@
         "clipboard": true
       },
       "readme": "Runs plugins written for Obsidian in Vaultite, as they are: the ones your vault has in .obsidian/plugins/, and more from Obsidian's community list in the Plugins page's Browse, Obsidian. Not affiliated with or endorsed by Obsidian.",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "*"
@@ -355,9 +355,9 @@
       "stars": 0,
       "released": "2026-11-19T04:04:02Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -365,7 +365,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "calendar",
@@ -388,9 +388,9 @@
       "stars": 0,
       "released": "2026-10-16T23:29:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -398,7 +398,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "panels-top-left",
       "category": "navigation"
     },
@@ -414,9 +414,9 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -424,7 +424,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-outliner"
@@ -445,9 +445,9 @@
       "stars": 0,
       "released": "2026-11-14T06:56:29Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -455,7 +455,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-org-mode",
@@ -479,9 +479,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -492,7 +492,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "data:image/svg+xml,%3Csvg%20role%3D%22img%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctitle%3EOpenCode%3C%2Ftitle%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M22%2024H2V0h20zM17%204.8H7v14.4h10z%22%2F%3E%3C%2Fsvg%3E",
       "category": "ai-apps"
     },
@@ -508,9 +508,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -521,7 +521,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "bot",
       "category": "ai-apps"
     },
@@ -537,9 +537,9 @@
       "stars": 0,
       "released": "2026-10-10T04:23:51Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -550,7 +550,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "music",
       "tint": "pink",
       "category": "system"
@@ -567,9 +567,9 @@
       "stars": 0,
       "released": "2026-11-19T04:25:10Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -577,7 +577,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "notebook-navigator"
@@ -598,9 +598,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -610,7 +610,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "data:image/svg+xml,%3Csvg%20role%3D%22img%22%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctitle%3EMuse%3C%2Ftitle%3E%3Cpath%20d%3D%22M24.6257%2016.1214C28.2365%2016.1214%2030.8187%2018.9408%2030.8187%2023.3643C30.8185%2027.7868%2030.1055%2031.7765%2028.9225%2040.2466C28.0743%2046.1813%2026.62%2055.2418%2026.0132%2059.0088C27.1782%2056.7815%2029.9074%2051.5757%2030.3914%2050.5982C36.1081%2039.061%2042.0657%2028.7544%2043.7826%2026.0254C46.0594%2022.382%2048.062%2020.9229%2051.1597%2020.9229C52.7685%2020.923%2054.6826%2021.7357%2055.6315%2022.819C56.9178%2024.2895%2057.1859%2026.6602%2057.1411%2029.244C57.0738%2033.2073%2056.5599%2039.5264%2055.8553%2046.5698C55.5416%2049.7057%2054.9365%2056.1066%2054.5288%2060.4004C58.1883%2053.8532%2064.9609%2041.8109%2067.6921%2037.6058C70.0727%2033.9402%2072.466%2031.5797%2075.6836%2031.5796C78.4595%2031.5796%2081.8809%2033.5416%2081.6772%2038.7573C81.3774%2046.4556%2080.2673%2063.2232%2079.7607%2070.7479C83.1662%2065.7913%2087.6377%2058.4543%2089.3148%2055.6966C91.0104%2052.908%2092.75%2050.6542%2095.3898%2050.5778C98.0987%2050.4995%2099.913%2052.341%2099.9959%2055.1839C100.078%2058.0277%2098.3835%2061.2256%2096.1344%2064.856C93.6937%2068.7957%2090.9621%2073.0123%2087.6383%2076.9491C84.3148%2080.8856%2081.2604%2083.8782%2076.5991%2083.8786C72.4243%2083.8786%2069.4869%2081.1043%2069.283%2076.0254C69.1768%2073.364%2069.6804%2067.6405%2070.0602%2063.1673C70.5%2057.9875%2071.0315%2052.9861%2071.403%2049.6786C67.7337%2056.3979%2060.0101%2070.4676%2056.5348%2075.9603C53.1343%2081.3339%2051.4774%2083.2269%2047.8882%2083.2275C44.2977%2083.2275%2042.7226%2080.6416%2042.6717%2076.7497C42.6142%2072.5285%2045.7852%2047.1821%2046.8587%2038.737C45.1183%2042.4616%2040.839%2051.6056%2038.1551%2057.0435C35.5587%2062.3055%2031.204%2071.3978%2028.0436%2076.6357C25.7668%2080.4094%2023.2092%2083.2273%2019.4173%2083.2275C15.6252%2083.2275%2013.4847%2080.6784%2013.4847%2076.5788C13.4847%2072.4794%2014.6716%2065.6492%2015.9465%2057.1777C16.5839%2053.0781%2017.3108%2048.6133%2018.1315%2043.8761C18.7324%2040.448%2019.7764%2034.4169%2020.4183%2030.7129C17.502%2035.2539%2012.2536%2043.4278%2010.6567%2045.8903C8.88113%2048.6291%207.28747%2050.626%204.64681%2050.6266C1.7329%2050.6266%200.000532901%2048.3522%200%2045.7113C0%2043.0703%201.34323%2041.0344%203.52376%2037.4512C6.32403%2032.8465%2011.3578%2026.57%2014.1154%2023.2747C17.3656%2019.3912%2020.6139%2016.1219%2024.6257%2016.1214Z%22%2F%3E%3C%2Fsvg%3E",
       "tint": "blue",
       "category": "ai-apps"
@@ -627,9 +627,9 @@
       "stars": 0,
       "released": "2026-11-18T20:18:50Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -639,7 +639,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "network",
       "tint": "teal",
       "category": "writing"
@@ -656,9 +656,9 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -666,7 +666,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-spaced-repetition"
@@ -688,9 +688,9 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -698,7 +698,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "graduation-cap",
       "tint": "blue",
       "category": "life"
@@ -715,9 +715,9 @@
       "stars": 0,
       "released": "2026-10-16T22:48:32Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -725,7 +725,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-kanban"
@@ -747,9 +747,9 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -757,7 +757,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-icon-folder"
@@ -779,9 +779,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -792,7 +792,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "feather",
       "category": "ai-apps"
     },
@@ -808,9 +808,9 @@
       "stars": 0,
       "released": "2026-10-20T20:46:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -818,7 +818,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "heart",
       "tint": "red",
       "category": "health"
@@ -835,9 +835,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -850,7 +850,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "data:image/svg+xml,%3Csvg%20role%3D%22img%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctitle%3EGrok%20Bot%3C%2Ftitle%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%202a10%2010%200%201%200%200%2020a10%2010%200%201%200%200-20ZM8.3%209.2a1.2%201.2%200%200%201%202.4%200v3.2a1.2%201.2%200%200%201-2.4%200ZM13.3%209.2a1.2%201.2%200%200%201%202.4%200v3.2a1.2%201.2%200%200%201-2.4%200Z%22%2F%3E%3C%2Fsvg%3E",
       "tint": "teal",
       "category": "ai-apps"
@@ -867,9 +867,9 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -882,7 +882,7 @@
         "shell": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-git"
@@ -904,9 +904,9 @@
       "stars": 0,
       "released": "2026-10-17T05:13:58Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -916,7 +916,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "obsidian-excalidraw-plugin"
@@ -937,9 +937,9 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -947,7 +947,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "editing-toolbar"
@@ -968,9 +968,9 @@
       "stars": 0,
       "released": "2026-10-16T23:29:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -980,7 +980,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "image",
       "desktopApp": true,
       "category": "system"
@@ -997,9 +997,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -1012,25 +1012,25 @@
         "shell": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "send",
       "category": "agents"
     },
     {
       "id": "dataview",
       "name": "Dataview",
-      "description": "Dataview's queries, kept working: ```dataview fences (LIST, TABLE, TASK, CALENDAR with FROM, WHERE, SORT, GROUP BY, FLATTEN, LIMIT) over frontmatter, inline fields (key:: value) and the notes' implicit fields, drawn as the app's tables and lists and live as notes change; tasks tick from the list; inline queries (`= this.file.name`). DataviewJS isn't run.",
+      "description": "Dataview's queries, kept working: ```dataview fences (LIST, TABLE, TASK, CALENDAR with FROM, WHERE, SORT, GROUP BY, FLATTEN, LIMIT) over frontmatter, inline fields (key:: value) and the notes' implicit fields, drawn as the app's tables and lists and live as notes change; tasks tick from the list; inline queries (`= this.file.name`). DataviewJS isn't run. Obsidian plugins that ask for Dataview use this one.",
       "author": "Vaultite",
       "repo": "Vaultite/plugins",
       "dir": "dataview",
-      "version": "1.0.5",
-      "tag": "dataview/v1.0.5",
+      "version": "1.1.0",
+      "tag": "dataview/v1.1.0",
       "stars": 0,
-      "released": "2026-11-06T08:02:18Z",
+      "released": "2026-12-17T00:34:06Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -1038,7 +1038,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "replaces": {
         "obsidian": [
           "dataview"
@@ -1060,9 +1060,9 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -1076,7 +1076,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "data:image/svg+xml,%3Csvg%20role%3D%22img%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctitle%3ECursor%3C%2Ftitle%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M11.503.131%201.891%205.678a.84.84%200%200%200-.42.726v11.188c0%20.3.162.575.42.724l9.609%205.55a1%201%200%200%200%20.998%200l9.61-5.55a.84.84%200%200%200%20.42-.724V6.404a.84.84%200%200%200-.42-.726L12.497.131a1.01%201.01%200%200%200-.996%200M2.657%206.338h18.55c.263%200%20.43.287.297.515L12.23%2022.918c-.062.107-.229.064-.229-.06V12.335a.59.59%200%200%200-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23%22%2F%3E%3C%2Fsvg%3E",
       "category": "ai-apps"
     },
@@ -1092,9 +1092,9 @@
       "stars": 0,
       "released": "2026-10-19T05:08:18Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -1102,7 +1102,7 @@
       ],
       "disclosures": {},
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "book-open",
       "category": "life"
     },
@@ -1118,9 +1118,9 @@
       "stars": 0,
       "released": "2026-11-04T00:02:23Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -1130,7 +1130,7 @@
         "shell": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "app-window",
       "tint": "indigo",
       "desktopApp": true,
@@ -1148,9 +1148,9 @@
       "stars": 0,
       "released": "2026-11-25T16:57:00Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T00:33:03Z",
+      "pushed": "2026-12-17T01:08:50Z",
       "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 0
       },
       "topics": [
@@ -1161,7 +1161,7 @@
         "outsideVault": true
       },
       "readme": "",
-      "score": 40,
+      "score": 30,
       "icon": "orbit",
       "tint": "blue",
       "category": "ai-apps"
