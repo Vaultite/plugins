@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-17T23:15:26.563Z",
+  "generated": "2026-12-18T03:59:11.788Z",
   "plugins": [
     {
       "id": "quill",
@@ -66,7 +66,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -93,7 +93,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -125,7 +125,7 @@
       "stars": 0,
       "released": "2026-11-06T21:30:39Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -157,7 +157,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -189,7 +189,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -226,7 +226,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -258,7 +258,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -285,7 +285,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -316,7 +316,7 @@
       "stars": 0,
       "released": "2026-12-17T01:48:11Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -355,7 +355,7 @@
       "stars": 0,
       "released": "2026-11-19T04:04:02Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -388,7 +388,7 @@
       "stars": 0,
       "released": "2026-10-16T23:29:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -414,7 +414,7 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -445,7 +445,7 @@
       "stars": 0,
       "released": "2026-11-14T06:56:29Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -479,7 +479,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -508,7 +508,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -537,7 +537,7 @@
       "stars": 0,
       "released": "2026-10-10T04:23:51Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -567,7 +567,7 @@
       "stars": 0,
       "released": "2026-11-19T04:25:10Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -598,7 +598,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -627,7 +627,7 @@
       "stars": 0,
       "released": "2026-11-18T20:18:50Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -656,7 +656,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -688,7 +688,7 @@
       "stars": 0,
       "released": "2026-10-16T23:49:46Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -715,7 +715,7 @@
       "stars": 0,
       "released": "2026-10-16T22:48:32Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -747,7 +747,7 @@
       "stars": 0,
       "released": "2026-10-08T23:24:27Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -779,7 +779,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -808,7 +808,7 @@
       "stars": 0,
       "released": "2026-10-20T20:46:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -835,7 +835,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -867,7 +867,7 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -899,12 +899,12 @@
       "author": "Vaultite",
       "repo": "Vaultite/plugins",
       "dir": "excalidraw",
-      "version": "1.1.2",
-      "tag": "excalidraw/v1.1.2",
+      "version": "1.1.3",
+      "tag": "excalidraw/v1.1.3",
       "stars": 0,
-      "released": "2026-12-17T23:14:39Z",
+      "released": "2026-12-18T03:58:14Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -937,7 +937,7 @@
       "stars": 0,
       "released": "2026-10-08T23:10:01Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -968,7 +968,7 @@
       "stars": 0,
       "released": "2026-10-16T23:29:25Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -997,7 +997,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -1028,7 +1028,7 @@
       "stars": 0,
       "released": "2026-12-17T00:34:06Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -1060,7 +1060,7 @@
       "stars": 0,
       "released": "2026-11-03T21:13:40Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -1092,7 +1092,7 @@
       "stars": 0,
       "released": "2026-10-19T05:08:18Z",
       "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
+      "pushed": "2026-12-18T03:58:30Z",
       "issues": {
         "open": 1,
         "closed": 1
@@ -1105,36 +1105,6 @@
       "score": 40,
       "icon": "book-open",
       "category": "life"
-    },
-    {
-      "id": "app-windows",
-      "name": "App windows",
-      "description": "Other Mac apps in a tab of the desktop app, next to your notes: Spotify, Messages, any app with a window. The app's own window is kept right behind the tab, so it works as it always does; closing the tab gives it back where it was. While one shows, ⌃⌘P opens the palette from any app.",
-      "author": "Vaultite",
-      "repo": "Vaultite/plugins",
-      "dir": "app-windows",
-      "version": "1.0.1",
-      "tag": "app-windows/v1.0.1",
-      "stars": 0,
-      "released": "2026-11-04T00:02:23Z",
-      "created": "2026-10-09T15:43:57Z",
-      "pushed": "2026-12-17T23:14:55Z",
-      "issues": {
-        "open": 1,
-        "closed": 1
-      },
-      "topics": [
-        "vaultite-plugin"
-      ],
-      "disclosures": {
-        "shell": true
-      },
-      "readme": "",
-      "score": 40,
-      "icon": "app-window",
-      "tint": "indigo",
-      "desktopApp": true,
-      "category": "navigation"
     }
   ],
   "bundles": [
