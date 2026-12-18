@@ -4,7 +4,7 @@
 // Installs the plugin; WRITES a "Qa drawings" folder, plugins.json and the workspaces' data.json (put back): throwaway
 // server only.
 //   node excalidraw/.test/qa/excalidraw.mjs <base url> <vault path> [out dir]
-import { readFileSync, writeFileSync, utimesSync } from "node:fs"
+import { existsSync, readFileSync, writeFileSync, utimesSync } from "node:fs"
 import { install, SHOTS, palette, qa, setAsideWorkspaces, wait } from "../../../qa.mjs"
 const { obsidian } = await import("../../codec.ts")
 const { args: [B, VAULT, OUT = SHOTS], browser, check, watch, noErrors, done } = await qa(import.meta.url)
@@ -121,14 +121,25 @@ await page.locator("[data-excalidraw-preview] svg").first().waitFor({ timeout: 1
 await page.screenshot({ path: `${OUT}excalidraw-obsidian-embed.png` })
 check(`![[Name.excalidraw]] embeds Obsidian's Name.excalidraw.md (${page.url().slice(-40)}: ${(await page.locator("article").first().innerText().catch(() => "")).slice(0, 120).replace(/\n/g, " ")})`, await page.locator("[data-excalidraw-preview] svg").count())
 
-// New drawing (palette): a file in Drawings/, open.
+// New drawing (palette): a file beside the open note, open; with no note open, in the vault's root.
 await palette(page, "New drawing")
 await wait(1500)
 const files = await (await req("GET", "files")).json()
 const made = [...files.files, ...files.others].map((f) => f.path).filter((p) => /\.excalidraw$/.test(p) && p !== DRAWING && !p.startsWith(".trash/"))
 check(`New drawing makes a file (${made.join(", ")})`, made.length >= 1)
 check("and opens it", await page.locator(".excalidraw canvas").count())
-for (const p of made.filter((p) => p.startsWith("Qa drawings/") || p.startsWith("Drawings/"))) await req("DELETE", `file?path=${encodeURIComponent(p)}`)
+const inRoot = []
+for (const nth of ["first", "second"]) {
+  await page.goto("about:blank")
+  await page.goto(`${B}#new`)
+  await page.locator("[data-newtab-section]").first().waitFor({ timeout: 15000 })
+  await palette(page, "New drawing")
+  await page.waitForFunction(() => /^#file\/.*\.excalidraw$/.test(location.hash), null, { timeout: 10000 }).catch(() => {})
+  inRoot.push(decodeURIComponent(await page.evaluate(() => location.hash)).replace(/^#file\//, ""))
+  check(`with no note open, the ${nth} New drawing goes in the vault's root (${inRoot.at(-1)})`, /^[^/]+\.excalidraw$/.test(inRoot.at(-1)) && existsSync(`${VAULT}/${inRoot.at(-1)}`))
+}
+check("each drawing in the root gets a name of its own", new Set(inRoot).size === 2)
+for (const p of [...made.filter((p) => p.startsWith("Qa drawings/")), ...inRoot.filter((p) => p.endsWith(".excalidraw"))]) await req("DELETE", `file?path=${encodeURIComponent(p)}`)
 
 // The plugin off: its text, as code.
 const enabled = (await (await req("GET", "config/plugins")).json().catch(() => ({}))).enabled ?? []

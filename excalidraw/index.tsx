@@ -13,8 +13,8 @@ const Preview = lazy(() => import("./Drawing").then((m) => ({ default: m.Preview
 
 const EMPTY = JSON.stringify({ type: "excalidraw", version: 2, source: "vaultite", elements: [], appState: { viewBackgroundColor: "#ffffff" }, files: {} }, null, 2)
 
-/** Where a new drawing goes: next to the note being written (not a page: a dashboard), else Drawings/. */
-const whereNew = () => besideActive("Drawings")
+/** Where a new drawing goes: next to the note being written (not a page: a dashboard), else the vault's root. */
+const whereNew = () => besideActive("")
 
 async function newDrawing(folder = whereNew()) {
   const s = getStore()
