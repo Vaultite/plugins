@@ -2,7 +2,7 @@
 // the app's commands and agents both run: what a format asks is asked in the user's window (`ask`) or given.
 import fs from "node:fs"
 import { OpError, Plugin, type OpCtx } from "@vaultite/core/plugins.ts"
-import { asks, fillIn, fromQuickAdd, insert, type Choice } from "./choices.ts"
+import { asks, byId, called, fillIn, find, fromQuickAdd, insert, members, type Choice } from "./choices.ts"
 
 export const plugin = new Plugin(import.meta.url)
 const v = () => plugin.vault
@@ -11,7 +11,7 @@ const read = (p: string) => fs.promises.readFile(v().abs(p), "utf8").catch(() =>
 /** Its own choices, else QuickAdd's (`from` says which). */
 export function choices(): { choices: Choice[]; from: "own" | "quickadd" | null } {
   const own = plugin.settings({}).choices
-  if (Array.isArray(own)) return { choices: own as Choice[], from: "own" }
+  if (Array.isArray(own)) return { choices: byId(own as Choice[]), from: "own" }
   try {
     const qa = JSON.parse(fs.readFileSync(v().abs(".obsidian/plugins/quickadd/data.json"), "utf8"))
     return { choices: fromQuickAdd(qa.choices), from: "quickadd" }
@@ -21,11 +21,11 @@ plugin.state(() => ({ quickadd: choices() }))
 
 type Run = { name: string; answers: Record<string, string>; ask: boolean; current?: string; ctx: OpCtx }
 
-/** The user's pick or text in their window's palette (no items: text), or a refusal saying what to give. */
-async function question(r: Run, q: string, items: string[] = []) {
+/** The user's pick (its id) or text in their window's palette (no items: text), or a refusal saying what to give. */
+async function question(r: Run, q: string, items: (string | { id: string; label: string })[] = []) {
   if (!r.ask) throw new OpError(q ? `${r.name} asks "${q}": give it in values ({"${q}": "..."})` : `${r.name} asks for a value: give value`)
-  const a = await r.ctx.op("ui.choose", { prompt: items.length || !q ? r.name : q, items, other: !items.length }) as { picked: { label: string } | null; typed: string | null }
-  const got = a?.typed ?? a?.picked?.label
+  const a = await r.ctx.op("ui.choose", { prompt: items.length || !q ? r.name : q, items, other: !items.length }) as { picked: { id: string } | null; typed: string | null }
+  const got = a?.typed ?? a?.picked?.id
   if (got == null) throw new OpError("Cancelled")
   return got
 }
@@ -70,9 +70,6 @@ async function fromTemplate(c: Choice, r: Run) {
   return x.path || path
 }
 
-const find = (list: Choice[], name: string) =>
-  list.find((c) => c.id === name) ?? list.find((c) => c.name.toLowerCase() === name.trim().toLowerCase())
-
 plugin.op({
   id: "quickadd.run",
   cli: "quickadd",
@@ -101,10 +98,10 @@ choices named instead. Answers the note's path. \`vau quickadd list\` lists the 
     let c: Choice = named
     const r: Run = { name: named.name, answers: { ...(p.values ?? {}), ...(p.value !== undefined && { "": String(p.value) }) }, ask: !!p.ask, current: p.file || undefined, ctx }
     for (let depth = 0; c.type === "multi"; depth++) {
-      const subs = (c.choices ?? []).map((n) => find(list, n)).filter((x): x is Choice => !!x)
-      if (!r.ask || depth > 5) throw new OpError(`${c.name} is a group: run one of ${subs.map((x) => x.name).join(", ")}`)
-      const label = await question(r, "", subs.map((x) => x.name))
-      c = subs.find((x) => x.name === label)!
+      const subs = members(list, c)
+      if (!r.ask || depth > 5) throw new OpError(`${c.name} is a group: run one of ${subs.map((x) => called(list, x)).join(", ")}`)
+      const id = await question(r, "", subs.map((x) => ({ id: x.id, label: x.name })))
+      c = subs.find((x) => x.id === id)!
       r.name = c.name
     }
     const path = c.type === "capture" ? await capture(c, r) : await fromTemplate(c, r)
@@ -120,6 +117,6 @@ plugin.op({
   summary: "The user's Quick add choices: each one's name, kind and what it asks for.",
   kind: "read",
   run: async () => choices(),
-  text: (r) => r.choices.map((c: Choice) => `- ${c.name} (${c.type}${c.type === "capture" ? `, to ${c.file || "the open note"}` : c.type === "template" ? `, from ${c.template}` : `: ${(c.choices ?? []).join(", ")}`})`
+  text: (r) => r.choices.map((c: Choice) => `- ${called(r.choices, c)} (${c.type}${c.type === "capture" ? `, to ${c.file || "the open note"}` : c.type === "template" ? `, from ${c.template}` : `: ${members(r.choices, c).map((x) => called(r.choices, x)).join(", ")}`})`
     + (asks(`${c.file ?? ""}${c.format ?? ""}${c.nameFormat ?? ""}`).length ? `: asks ${asks(`${c.file ?? ""}${c.format ?? ""}${c.nameFormat ?? ""}`).map((q) => q || "a value").join(", ")}` : "")).join("\n") || "No choices yet.",
 })

@@ -1,8 +1,8 @@
 // Quick add in a real browser: a choice's own palette command asks for its value in the palette and adds it to its
 // note (a toast to open it); "Quick add" lists the choices, a group asks which, a template asks its Topic and opens the
-// note made; a choice as a new tab's button; the settings sheet (a choice unfolded, edited, one added). Desktop and a
-// 390px phone, light and dark, with screenshots. Installs the plugin; WRITES its settings, a template, Inbox/Ideas.md,
-// Meetings/ and newtab.json: a throwaway server only.
+// note made; a choice as a new tab's button; the settings sheet (a choice unfolded, edited, one added); two choices of
+// one name in a group. Desktop and a 390px phone, light and dark, with screenshots. Installs the plugin; WRITES its
+// settings, a template, Inbox/, Meetings/ and newtab.json: a throwaway server only.
 //   node quickadd/.test/qa/quickadd.mjs <base url> <vault path> [out dir]
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
 import { install, palette, qa, SHOTS, setAsideWorkspaces, until, vauAt, wait } from "../../../qa.mjs"
@@ -15,11 +15,12 @@ const today = new Date().toLocaleDateString("sv"), NOTE = "Notes/Lisbon trip.md"
 const putBackWs = setAsideWorkspaces(B)
 install(B, "quickadd")
 await req("POST", "file", { path: "Templates/Qa meeting.md", text: "---\ntype: note\n---\n# {{title}}\n\nTopic: {{VALUE:Topic}}, from {{LINKCURRENT}}\n" })
-await req("PATCH", "config/plugin/quickadd", { choices: [
+const CHOICES = [
   { id: "idea", name: "Log idea", type: "capture", command: true, file: "Inbox/Ideas", format: "- {{VALUE}} (from {{LINKCURRENT}})", heading: "Ideas" },
   { id: "meet", name: "Meeting", type: "template", command: true, template: "Qa meeting", nameFormat: "{{DATE}} {{VALUE:Topic}}", folder: "Meetings" },
   { id: "add", name: "Add", type: "multi", choices: ["Log idea", "Meeting"] },
-] })
+]
+await req("PATCH", "config/plugin/quickadd", { choices: CHOICES })
 const asked = (page, text) => until(() => page.locator("[role=dialog]", { hasText: text }).isVisible(), 5000)
 const shot = (page, name) => page.screenshot({ path: `${OUT}quickadd-${name}.png` })
 async function open(opts, label, hash) {
@@ -77,6 +78,26 @@ async function open(opts, label, hash) {
   await sheet.locator("[data-quickadd-add=capture]").click()
   check("desktop: a choice added, unfolded", await until(async () => (await req("GET", "config/plugin/quickadd")).choices?.length === 4, 4000)
     && await until(() => sheet.locator("[data-choice='New capture'] [data-setting=file]").isVisible(), 3000))
+  await sheet.locator("[data-quickadd-add=capture]").click()
+  check("desktop: another, its name numbered", await until(() => sheet.locator("[data-choice='New capture 2']").isVisible(), 4000))
+
+  // Two choices of one name: a group takes the one picked, and runs it.
+  const twins = [{ id: "one", name: "Twin", type: "capture", file: "Inbox/Twin one" }, { id: "two", name: "Twin", type: "capture", file: "Inbox/Twin two" }]
+  await req("PATCH", "config/plugin/quickadd", { choices: [...twins, { id: "g", name: "Twins", type: "multi", command: true, choices: [] }] })
+  await page.goto("about:blank"); await page.goto(`${B}#settings/plugin-settings/quickadd`); await wait(1800)
+  await sheet.locator("[data-choice=Twins] button").first().click()
+  const chips = sheet.locator("[data-setting=choices] button")
+  await until(async () => (await chips.count()) === 2, 3000)
+  await chips.nth(1).click()
+  check("desktop: one of two choices of a name picked for a group, not both", await until(async () => (await chips.nth(1).getAttribute("aria-pressed")) === "true", 4000)
+    && await chips.nth(0).getAttribute("aria-pressed") === "false", (await req("GET", "config/plugin/quickadd")).choices)
+  await shot(page, "desktop-twins")
+  await page.goto("about:blank"); await page.goto(`${B}#file/${encodeURIComponent(NOTE)}`); await wait(1800)
+  await palette(page, "Quick add: Twins", 1200)
+  await page.locator("[role=dialog] [role=option]", { hasText: "Twin" }).first().click(); await wait(800)
+  await page.keyboard.type("The second"); await page.keyboard.press("Enter")
+  check("desktop: and the group runs that one", await until(() => read("Inbox/Twin two.md").includes("The second"), 5000) && !read("Inbox/Twin one.md"), [read("Inbox/Twin one.md"), read("Inbox/Twin two.md")])
+  await req("PATCH", "config/plugin/quickadd", { choices: CHOICES })
   await ctx.close()
 }
 {
@@ -109,7 +130,7 @@ for (const dark of [false, true]) {
   await ctx.close()
 }
 
-for (const p of ["Templates/Qa meeting.md", "Inbox/Ideas.md", `Meetings/${today} Budget.md`]) rmSync(`${VAULT}/${p}`, { force: true })
+for (const p of ["Templates/Qa meeting.md", "Inbox/Ideas.md", "Inbox/Twin one.md", "Inbox/Twin two.md", `Meetings/${today} Budget.md`]) rmSync(`${VAULT}/${p}`, { force: true })
 vauAt(B)("newtab", "button", "remove", "quickadd:idea")
 await req("PATCH", "config/plugin/quickadd", { choices: null })
 putBackWs()

@@ -2,7 +2,8 @@
 
 /** A choice. A capture adds `format` to `file` (none: the open note), at its end or top (`prepend`), or of the section
  *  under `heading` (made at the end when missing). A template makes a note from `template` in `folder`, named `name`. A
- *  multi offers `choices` (others' names). `command`: in the palette (and so a new tab's buttons). */
+ *  multi offers `choices` (others' ids; a name works too, see `byId`). `command`: in the palette (and so a new
+ *  tab's buttons). */
 export type Choice = {
   id: string; name: string; type: "capture" | "template" | "multi"; command?: boolean; open?: boolean
   file?: string; format?: string; heading?: string; prepend?: boolean
@@ -17,13 +18,45 @@ type QuickAdd = {
   templatePath?: string; fileNameFormat?: { enabled?: boolean; format?: string }; folder?: { enabled?: boolean; folders?: string[] }
 }
 
+/** The choice an id or a name (the first with it) means. */
+export const find = (list: Choice[], ref: string) =>
+  list.find((c) => c.id === ref) ?? list.find((c) => c.name?.toLowerCase() === String(ref).trim().toLowerCase())
+
+/** The choices with their groups' by id: groups named them once, and names can repeat. What isn't there is kept.
+ *  (Read with the app's state: a choice written by hand without a name mustn't throw.) */
+export const byId = (list: Choice[]): Choice[] =>
+  list.map((c) => (Array.isArray(c.choices) ? { ...c, choices: [...new Set(c.choices.map((ref) => find(list, ref)?.id ?? ref))] } : c))
+
+/** A group's choices, those that are there. */
+export const members = (list: Choice[], group: Choice) =>
+  (group.choices ?? []).map((ref) => find(list, ref)).filter((c): c is Choice => !!c)
+
+/** A choice as a list says it: its name, and its id when another has that name. */
+export const called = (list: Choice[], c: Choice) =>
+  list.some((x) => x.id !== c.id && x.name.toLowerCase() === c.name.toLowerCase()) ? `${c.name} (id ${c.id})` : c.name
+
+/** `name`, numbered when a choice has it: "New capture 2". */
+export function unusedName(list: Choice[], name: string) {
+  const taken = new Set(list.map((c) => c.name?.toLowerCase()))
+  let n = name
+  for (let i = 2; taken.has(n.toLowerCase()); i++) n = `${name} ${i}`
+  return n
+}
+
 /** QuickAdd's data.json `choices` as these; a multi's own are listed after it. Macros (JavaScript) are left out. */
 export function fromQuickAdd(list: QuickAdd[] = [], out: Choice[] = []): Choice[] {
   for (const q of list) {
-    const base = { id: q.id || q.name || String(out.length), name: q.name || "Untitled", command: !!q.command, open: !!q.openFile }
+    let id = q.id || q.name || String(out.length)
+    while (out.some((c) => c.id === id)) id += "-2"
+    const base = { id, name: q.name || "Untitled", command: !!q.command, open: !!q.openFile }
     if (q.type === "Multi") {
-      out.push({ ...base, type: "multi", choices: (q.choices ?? []).map((c) => c.name ?? "") })
-      fromQuickAdd(q.choices, out)
+      const group: Choice = { ...base, type: "multi", choices: [] }
+      out.push(group)
+      for (const sub of q.choices ?? []) {
+        const at = out.length
+        fromQuickAdd([sub], out)
+        if (out[at]) group.choices!.push(out[at].id)
+      }
     } else if (q.type === "Capture") {
       const after = q.insertAfter?.enabled ? q.insertAfter : null
       out.push({ ...base, type: "capture", file: q.captureToActiveFile ? "" : q.captureTo ?? "",

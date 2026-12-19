@@ -1,7 +1,7 @@
 // Quick add: where a capture goes, QuickAdd's choices read, formats filled; then quickadd.run on a throwaway server,
 // with Templater on so a template's <% %> runs too.   node quickadd/.test/test.ts
 import { check, done, serve } from "../../testkit.ts"
-import { asks, fillIn, fromQuickAdd, insert } from "../choices.ts"
+import { asks, byId, called, fillIn, fromQuickAdd, insert, members, unusedName, type Choice } from "../choices.ts"
 
 // ---------- where a capture goes
 const doc = "---\ntype: note\n---\n# Plan\n\n## Ideas\n- one\n\n### Small\n- tiny\n\n## Done\n- old\n\n"
@@ -28,7 +28,22 @@ const qa = fromQuickAdd([
 ])
 check("QuickAdd's choices, a group's after it, macros left out", JSON.stringify(qa.map((c) => [c.name, c.type])) === JSON.stringify([["Idea", "capture"], ["Group", "multi"], ["Meeting", "template"], ["Here", "capture"]]), qa)
 check("a capture: its file, a task, under its heading at the end", qa[0].file === "Inbox.md" && qa[0].format === "- [ ] - {{VALUE}}" && qa[0].heading === "## Ideas" && qa[0].prepend === false && qa[0].command === true, qa[0])
-check("a group names its choices", JSON.stringify(qa[1].choices) === '["Meeting","Here"]')
+check("a group has its choices' ids", JSON.stringify(qa[1].choices) === '["3","4"]', qa[1])
+const twins = fromQuickAdd([
+  { id: "w", name: "Work", type: "Multi", choices: [{ id: "m", name: "Macro", type: "Macro" }, { id: "wm", name: "Meeting", type: "Capture", captureTo: "Work.md" }] },
+  { id: "h", name: "Home", type: "Multi", choices: [{ id: "hm", name: "Meeting", type: "Capture", captureTo: "Home.md" }] },
+])
+check("two groups' choices of one name: each group its own", members(twins, twins[0])[0]?.file === "Work.md" && members(twins, twins[2])[0]?.file === "Home.md", twins)
+const noIds = fromQuickAdd([{ name: "Note", type: "Capture", captureTo: "A.md" }, { name: "G", type: "Multi", choices: [{ name: "Note", type: "Capture", captureTo: "B.md" }] }])
+check("without ids too", new Set(noIds.map((c) => c.id)).size === 3 && members(noIds, noIds[1])[0]?.file === "B.md", noIds)
+
+// ---------- groups
+const pair: Choice[] = [{ id: "a", name: "Note", type: "capture" }, { id: "b", name: "Note", type: "capture" }, { id: "c", name: "Solo", type: "capture" },
+  { id: "g", name: "G", type: "multi", choices: ["solo", "b", "Gone", "c"] }]
+check("a group's names read as ids, once each, what isn't there kept", JSON.stringify(byId(pair)[3].choices) === '["c","b","Gone"]', byId(pair)[3])
+check("a choice written without a name is no error", byId([{ id: "x", type: "capture" } as Choice, ...pair])[4].choices?.[0] === "c")
+check("a name that repeats is said with its id", called(pair, pair[1]) === "Note (id b)" && called(pair, pair[2]) === "Solo")
+check("a new choice's name is one not used", unusedName(pair, "Note") === "Note 2" && unusedName([...pair, { id: "d", name: "note 2", type: "capture" }], "Note") === "Note 3" && unusedName(pair, "New") === "New")
 check("a template: its folder and name format, opened", qa[2].template === "Templates/Meeting.md" && qa[2].folder === "Meetings" && qa[2].nameFormat === "{{DATE}} {{VALUE}}" && qa[2].open === true, qa[2])
 check("to the open note, at the top, as typed", qa[3].file === "" && qa[3].prepend === true && qa[3].format === "{{VALUE}}", qa[3])
 
@@ -70,6 +85,15 @@ try {
   ;[st, r] = await run({ choice: "Add" })
   check("a group: says which to run", st >= 400 && JSON.stringify(r).includes("Log idea, Meeting"), r)
   check("vau quickadd list", /Log idea \(capture, to Journal\/\{\{DATE\}\}\): asks a value/.test(s.vau("quickadd", "list")), s.vau("quickadd", "list"))
-  check("its choices in the store", (await s.api("GET", "state"))[1].quickadd?.choices?.length === 4)
+  const stored = (await s.api("GET", "state"))[1].quickadd?.choices
+  check("its choices in the store, a group's names as ids", stored?.length === 4 && JSON.stringify(stored[3].choices) === '["idea","meet"]', stored)
+  await s.api("PATCH", "config/plugin/quickadd", { choices: [
+    { id: "one", name: "Note", type: "capture", file: "One.md" }, { id: "two", name: "Note", type: "capture", file: "Two.md" },
+    { id: "g", name: "Only two", type: "multi", choices: ["two"] },
+  ] })
+  ;[st, r] = await run({ choice: "Only two" })
+  check("a group with one of two of a name: says that one, by id", st >= 400 && /run one of Note \(id two\)/.test(JSON.stringify(r)), r)
+  ;[st, r] = await run({ choice: "two", value: "second" })
+  check("and its id runs it", r.path === "Two.md" && s.read("Two.md").includes("second"), r)
 } finally { s.stop() }
 done()

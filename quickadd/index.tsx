@@ -6,7 +6,7 @@ import {
   choose, currentFile, definePlugin, getStore, Group, notify, notifyError, op, openFile, openPluginSettings, Section, SettingField,
   SettingRow, stem, useCommands, useLive, usePluginSettings, type SettingDecl, type Store,
 } from "@vaultite"
-import type { Choice } from "./choices"
+import { members, unusedName, type Choice } from "./choices"
 import "./types"
 
 const KINDS = { capture: { icon: TextCursorInput, label: "Capture" }, template: { icon: FilePlus2, label: "Template" }, multi: { icon: Layers, label: "Group" } }
@@ -25,7 +25,7 @@ function pick() {
   const grouped = new Set(list.flatMap((c) => (c.type === "multi" ? c.choices ?? [] : [])))
   choose({
     title: "Quick add", placeholder: list.length ? "Quick add…" : "No choices yet",
-    items: list.filter((c) => !grouped.has(c.name)).map((c) => ({ id: c.id, label: c.name, detail: KINDS[c.type].label, icon: KINDS[c.type].icon })),
+    items: list.filter((c) => !grouped.has(c.id)).map((c) => ({ id: c.id, label: c.name, detail: KINDS[c.type].label, icon: KINDS[c.type].icon })),
     onPick: (it) => void run(it.id),
     empty: (
       <button type="button" onClick={() => { choose(null); openPluginSettings("quickadd") }}
@@ -48,10 +48,11 @@ const S = (label: string, description: string, more: Partial<SettingDecl> = {}) 
 const B = (label: string, description: string, more: Partial<SettingDecl> = {}) => ({ type: "boolean", label, description, ...more }) as SettingDecl
 const ASKS = "{{VALUE}} asks, {{VALUE:Topic}} asks for that, {{DATE}}, {{DATE:YYYY-MM-DD}}, {{TIME}}, {{LINKCURRENT}}"
 
-function fields(c: Choice, others: string[], templates: string[]): Record<string, SettingDecl> {
+function fields(c: Choice, others: Choice[], templates: string[]): Record<string, SettingDecl> {
   const common = { name: S("Name", "what the palette and a new tab's button call it"),
     command: B("In the palette", "a command of its own: a new tab's buttons can show it too") }
-  if (c.type === "multi") return { ...common, choices: { type: "list", values: others, label: "Choices", description: "the ones it offers" } as SettingDecl }
+  if (c.type === "multi") return { ...common, choices: { type: "list", values: others.map((x) => x.id), labels: Object.fromEntries(others.map((x) => [x.id, x.name])),
+    label: "Choices", description: "the ones it offers" } as SettingDecl }
   if (c.type === "template") return { ...common,
     template: { type: "enum", values: templates, label: "Template", description: "the note it starts from" } as SettingDecl,
     nameFormat: S("File name", `the new note's name: ${ASKS}`, { default: "{{VALUE}}" }),
@@ -65,7 +66,7 @@ function fields(c: Choice, others: string[], templates: string[]): Record<string
     open: B("Open it", "open the note after") }
 }
 
-const about = (c: Choice) => c.type === "multi" ? `Group: ${(c.choices ?? []).join(", ") || "empty"}`
+const about = (c: Choice, list: Choice[]) => c.type === "multi" ? `Group: ${members(list, c).map((x) => x.name).join(", ") || "empty"}`
   : c.type === "template" ? `Template: ${c.template || "none yet"}` : `Capture to ${c.file || "the open note"}${c.heading ? `, under ${c.heading}` : ""}`
 
 function ChoicesPanel({ store }: { store: Store }) {
@@ -75,14 +76,12 @@ function ChoicesPanel({ store }: { store: Store }) {
   const { choices: list = [], from = null } = store.quickadd ?? {}
   const templates = store.files.files.filter((f) => tpl && f.path.startsWith(`${tpl.folder}/`)).map((f) => f.path.slice(tpl!.folder.length + 1, -3))
   const save = (next: Choice[]) => void set({ choices: next }).catch((e) => notifyError(e, "Couldn't save it"))
-  const put = (c: Choice, patch: Partial<Choice>) => save(list.map((x) => x.id === c.id ? { ...x, ...patch }
-    // (a renamed choice stays in its groups)
-    : patch.name && x.choices?.includes(c.name) ? { ...x, choices: x.choices.map((n) => (n === c.name ? patch.name! : n)) } : x))
+  const put = (c: Choice, patch: Partial<Choice>) => save(list.map((x) => (x.id === c.id ? { ...x, ...patch } : x)))
   const add = (type: Choice["type"]) => {
-    const c: Choice = { id: Math.random().toString(36).slice(2, 10), name: `New ${KINDS[type].label.toLowerCase()}`, type, command: type !== "multi" }
+    const c: Choice = { id: Math.random().toString(36).slice(2, 10), name: unusedName(list, `New ${KINDS[type].label.toLowerCase()}`), type, command: type !== "multi" }
     save([...list, c]); setOpen(c.id)
   }
-  const remove = (c: Choice) => { save(list.filter((x) => x.id !== c.id)); notify(`Deleted ${c.name}`, { action: { label: "Undo", run: () => save(list) } }) }
+  const remove = (c: Choice) => { save(list.filter((x) => x.id !== c.id).map((x) => (x.choices ? { ...x, choices: x.choices.filter((id) => id !== c.id) } : x))); notify(`Deleted ${c.name}`, { action: { label: "Undo", run: () => save(list) } }) }
   return (
     <div className="space-y-5" data-quickadd-settings>
       <Section title={from === "quickadd" ? "Choices, from QuickAdd" : "Choices"}>
@@ -92,10 +91,10 @@ function ChoicesPanel({ store }: { store: Store }) {
             return (
               <div key={c.id} data-choice={c.name}>
                 <SettingRow label={<span className="flex items-center gap-2"><Icon className="size-4 shrink-0 text-muted-foreground" strokeWidth={2} />{c.name}</span>}
-                  sub={about(c)} onClick={() => setOpen(open === c.id ? null : c.id)} chevron={open === c.id ? ChevronDown : ChevronRight} aria-expanded={open === c.id} />
+                  sub={about(c, list)} onClick={() => setOpen(open === c.id ? null : c.id)} chevron={open === c.id ? ChevronDown : ChevronRight} aria-expanded={open === c.id} />
                 {open === c.id && (
                   <div className="pb-2 pl-6">
-                    {Object.entries(fields(c, list.filter((x) => x.id !== c.id).map((x) => x.name), templates)).map(([k, d]) => (
+                    {Object.entries(fields(c, list.filter((x) => x.id !== c.id), templates)).map(([k, d]) => (
                       <SettingField key={k} k={k} d={d} value={c[k as keyof Choice]} set={(v) => put(c, { [k]: v ?? undefined })} />
                     ))}
                     <button type="button" onClick={() => remove(c)} className="min-h-11 cursor-pointer text-[15px] text-destructive md:min-h-9 md:text-[14px]">Delete choice</button>

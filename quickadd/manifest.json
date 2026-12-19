@@ -3,7 +3,7 @@
   "icon": "square-plus",
   "name": "Quick add",
   "description": "Choices you run from the palette or a new tab's buttons: a capture adds text to a note (at its top or end, or under a heading) and a template makes a new note from one of your templates, with {{DATE}}, {{VALUE}} asked for and {{LINKCURRENT}} filled in; a group offers several. QuickAdd's choices are read too.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Vaultite",
   "repo": "Vaultite/plugins",
   "category": "writing",
