@@ -141,9 +141,9 @@ export function installDom() {
   webview()
 }
 
-/** Electron's <webview>, which plugins show pages in on the desktop: an iframe inside it here (a site refusing frames
- *  shows nothing), with the methods they call; scripts and CSS reach only pages of this app's origin. */
+/** Where there is no native webview, plugins get an iframe. Scripts and CSS reach only pages of this app's origin. */
 function upgradeWebview(el: HTMLElement) {
+  if ("src" in el) return el
   const frame = document.createElement("iframe")
   frame.style.cssText = "flex:1 1 auto;min-width:0;border:0;display:block"
   frame.addEventListener("load", () => { for (const t of ["dom-ready", "did-finish-load", "did-stop-loading"]) el.dispatchEvent(new Event(t)) })
